@@ -66,7 +66,7 @@ portfolio/
 |---|---|
 | Any text, link or project | `index.html`: every section has a comment banner naming its files |
 | Colours, gradients or fonts | `styles/base/variables.css` |
-| A photo | Replace the file in `assets/photos/` (same name), or change the `src` in `index.html` |
+| A photo | Add the original to `tools/photo-grade.py`'s `JOBS` list and re-run it (see "Photo editing" below), or change the `src` in `index.html` |
 | The BK monogram | `index.html` → `<path id="bk-monogram">` (used by the logo, preloader and hero mask) |
 | How fast the BK reveal plays | `components/hero/hero.js` → `end: '+=180%'` (bigger = slower) |
 | Parallax speed of a collage photo | `data-speed` on a `.chapter__frame` (bigger = faster) |
@@ -81,6 +81,19 @@ portfolio/
 - **Sizes are fluid** using `clamp()` tokens from `variables.css`, so there is one layout from phone to desktop. Each CSS file keeps its phone tweaks in a `@media (max-width: 760px)` block at the bottom.
 - **Reduced motion is respected**: with the OS setting on, pins, parallax and fades are skipped.
 - **The site still works if a CDN fails**: if GSAP doesn't load, the preloader is removed and the content shows without animation.
+
+## Photo editing
+
+Every photo in `assets/photos/` is graded by the same script, so they share one look: a softer café colour cast, auto levels, brighter mid-tones, a gentle S-curve contrast, vibrance, clarity and sharpening. The script also strips EXIF/GPS metadata.
+
+```bash
+python -m pip install pillow numpy
+```
+```bash
+python tools/photo-grade.py "C:/Users/HP/Desktop/Photos" assets/photos
+```
+
+To use a different photo, change the original's name in the `JOBS` list at the top of the script.
 
 ## Run locally
 
