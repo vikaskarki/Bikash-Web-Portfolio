@@ -14,8 +14,8 @@
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 800;
-  color: var(--color-night);
-  background: var(--color-pink);
+  color: var(--color-bg);
+  background: var(--color-accent);
   border-radius: 999px;
   white-space: nowrap;
   transition: transform .3s var(--ease-out), background .3s, color .3s;
@@ -23,7 +23,7 @@
 
 .btn:hover {
   transform: translateY(-2px);
-  background: var(--color-butter);
+  background: var(--color-headline);
 }
 
 .btn__arrow {
@@ -33,16 +33,16 @@
 
 .btn:hover .btn__arrow { transform: translateX(4px); }
 
-.btn--peach { background: var(--color-peach); }
+.btn--peach { background: var(--color-label); }
 
 .btn--ghost {
-  color: var(--color-blush);
+  color: var(--color-text-bright);
   background: transparent;
   border: 1.5px solid var(--line-soft);
 }
 
 .btn--ghost:hover {
-  color: var(--color-night);
-  background: var(--color-pink);
-  border-color: var(--color-pink);
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }

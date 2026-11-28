@@ -32,7 +32,7 @@
 .scene__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(17, 17, 23, .1), rgba(42, 35, 70, .55) 70%, var(--color-night));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 10%, transparent), color-mix(in srgb, var(--color-bg-deep) 55%, transparent) 70%, var(--color-bg));
   opacity: .4;
 }
 
@@ -45,5 +45,5 @@
 
 .scene__title {
   font-size: var(--size-title);
-  color: var(--color-butter);
+  color: var(--color-headline);
 }

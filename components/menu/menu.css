@@ -15,9 +15,9 @@
   gap: 48px;
   padding: 120px var(--space-page) 48px;
   background:
-    radial-gradient(80% 60% at 85% 10%, rgba(215, 88, 127, .35), transparent 60%),
-    radial-gradient(70% 60% at 10% 100%, rgba(106, 61, 143, .45), transparent 60%),
-    var(--color-night);
+    radial-gradient(80% 60% at 85% 10%, var(--glow-warm), transparent 60%),
+    radial-gradient(70% 60% at 10% 100%, var(--glow-cool), transparent 60%),
+    var(--color-bg);
   visibility: hidden;
   opacity: 0;
   transition: opacity .45s var(--ease-out), visibility 0s linear .45s;
@@ -40,12 +40,12 @@
   align-items: baseline;
   gap: 18px;
   font-size: clamp(36px, min(8vw, 8.5vh), 120px); /* fits short screens too */
-  color: var(--color-butter);
+  color: var(--color-headline);
   transition: color .3s, transform .4s var(--ease-out);
 }
 
 .menu__link:hover {
-  color: var(--color-pink);
+  color: var(--color-accent);
   transform: translateX(14px);
 }
 
@@ -54,7 +54,7 @@
   font-size: 14px;
   font-weight: 800;
   letter-spacing: .2em;
-  color: var(--color-peach);
+  color: var(--color-label);
 }
 
 /* Links start lowered; menu.js animates them up when the menu opens */
@@ -73,5 +73,5 @@
 }
 
 .menu__footer a:hover {
-  color: var(--color-pink);
+  color: var(--color-accent);
 }

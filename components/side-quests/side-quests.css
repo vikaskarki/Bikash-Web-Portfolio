@@ -19,11 +19,11 @@
 .side-quests__title {
   margin: 18px 0 20px;
   font-size: var(--size-title);
-  color: var(--color-butter);
+  color: var(--color-headline);
 }
 
 .side-quests__intro {
-  color: var(--color-blush);
+  color: var(--color-text-bright);
 }
 
 /* ---- Trailer-style cards -------------------------------------------------- */
@@ -68,9 +68,9 @@
   transform: scale(1.06);
 }
 
-.quest-card__cover--sunset { background: linear-gradient(160deg, #6A3D8F, #D7587F 60%, #F7A879); }
-.quest-card__cover--ocean  { background: linear-gradient(160deg, #2B3A7A, #4B8FB8 55%, #9FE0D8); }
-.quest-card__cover--neon   { background: linear-gradient(160deg, #3A1F5C, #9B3FA8 55%, #FFB0C4); }
+.quest-card__cover--sunset { background: var(--cover-1); }
+.quest-card__cover--ocean  { background: var(--cover-2); }
+.quest-card__cover--neon   { background: var(--cover-3); }
 
 /* Round white play button in the middle */
 .quest-card__play {
@@ -82,7 +82,7 @@
   width: 78px;
   height: 78px;
   border-radius: 50%;
-  color: var(--color-night);
+  color: var(--color-bg);
   background: var(--color-white);
   transform: translate(-50%, -60%);
   transition: transform .4s var(--ease-out), background .3s;
@@ -90,7 +90,7 @@
 
 .quest-card__link:hover .quest-card__play {
   transform: translate(-50%, -60%) scale(1.1);
-  background: var(--color-butter);
+  background: var(--color-headline);
 }
 
 .quest-card__label {
@@ -125,8 +125,8 @@
   aspect-ratio: 4 / 3;
   padding: clamp(16px, 2vw, 26px);
   border-radius: var(--radius-card);
-  background: rgba(17, 17, 23, .72);
-  box-shadow: 0 30px 60px -20px rgba(17, 17, 23, .6);
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  box-shadow: 0 30px 60px -20px color-mix(in srgb, var(--color-bg) 60%, transparent);
 }
 
 /* Mini chat window inside the feature visual */
@@ -147,7 +147,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: rgba(249, 232, 238, .35);
+  background: color-mix(in srgb, var(--color-text-bright) 35%, transparent);
 }
 
 .feature-card__message {
@@ -155,25 +155,25 @@
   padding: 10px 14px;
   font-size: clamp(12px, 1vw, 15px);
   line-height: 1.35;
-  color: var(--color-blush);
-  background: rgba(249, 232, 238, .1);
+  color: var(--color-text-bright);
+  background: color-mix(in srgb, var(--color-text-bright) 10%, transparent);
   border-radius: 14px;
 }
 
 .feature-card__message--user {
   align-self: flex-end;
-  color: var(--color-night);
-  background: var(--color-pink);
+  color: var(--color-bg);
+  background: var(--color-accent);
 }
 
 .feature-card__eyebrow {
-  color: var(--color-butter);
+  color: var(--color-headline);
 }
 
 .feature-card__title {
   margin: 14px 0 16px;
   font-size: clamp(44px, 5.4vw, 86px);
-  color: var(--color-butter);
+  color: var(--color-headline);
 }
 
 .feature-card__text {
@@ -208,13 +208,13 @@
   padding: 22px;
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-card);
-  background: var(--color-night-soft);
+  background: var(--color-bg-raised);
   transition: transform .4s var(--ease-out), border-color .3s;
 }
 
 .quest-list__link:hover {
   transform: translateY(-6px);
-  border-color: var(--color-pink);
+  border-color: var(--color-accent);
 }
 
 .quest-list__meta {
@@ -223,12 +223,12 @@
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .2em;
-  color: var(--color-peach);
+  color: var(--color-label);
 }
 
 .quest-list__title {
   font-size: 30px;
-  color: var(--color-butter);
+  color: var(--color-headline);
 }
 
 .quest-list__text {

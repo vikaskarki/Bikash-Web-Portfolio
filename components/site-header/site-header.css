@@ -28,7 +28,7 @@
 }
 
 .site-header__logo:hover {
-  color: var(--color-pink);
+  color: var(--color-accent);
 }
 
 .site-header__actions {

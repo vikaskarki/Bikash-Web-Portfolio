@@ -20,8 +20,8 @@
   gap: 22px; /* keeps the icon row and the name apart on narrow tiles */
   min-height: 160px;
   padding: 22px;
-  color: var(--color-blush);
-  background: var(--color-night-soft);
+  color: var(--color-text-bright);
+  background: var(--color-bg-raised);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-card);
   transition: transform .4s var(--ease-out), background .35s, color .35s, border-color .35s;
@@ -30,9 +30,9 @@
 .social-links__link:hover,
 .social-links__link:focus-visible {
   transform: translateY(-6px);
-  color: var(--color-night);
-  background: var(--color-pink);
-  border-color: var(--color-pink);
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .social-links__top {

@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Theme - every colour on the site. Swap this file to change the palette.
+   Current palette: "Golden Hour Cognac" - espresso and cognac taken from the
+   photos (leather armchair, café light), with a bright cream → saffron →
+   tangerine → raspberry gradient for warmth and highlights.
+   Components only use these role names, never raw hex values.
+   ========================================================================== */
+
+:root {
+  /* ---- Core roles -------------------------------------------------------- */
+  --color-bg:            #140E0B;  /* page background (espresso) */
+  --color-bg-raised:     #211712;  /* cards and tiles on the background */
+  --color-bg-deep:       #33221A;  /* deep panels, gradient ends */
+
+  --color-accent:        #FFB36B;  /* main buttons, quotes, highlights (tangerine) */
+  --color-accent-strong: #E04A6A;  /* stronger accent (raspberry, postcard caption) */
+  --color-headline:      #FFF1D8;  /* chapter names, big headlines (cream) */
+  --color-label:         #F7C27A;  /* small eyebrow labels, secondary buttons (saffron) */
+  --color-text:          #CBBDB2;  /* body text */
+  --color-text-bright:   #FAF0E6;  /* text that needs to stand out */
+  --color-white:         #FFFFFF;
+  --line-soft:           rgba(255, 240, 230, .14);
+
+  /* ---- Gradients and glows ---------------------------------------------- */
+  --gradient-headline: linear-gradient(180deg, #FFF1D8 0%, #FFC766 32%, #F7884A 62%, #DC4A6E 100%);
+  --gradient-card:     linear-gradient(160deg, #33221A 0%, #9A4A2E 52%, #FFB36B 100%);
+  --gradient-sky:      linear-gradient(180deg, #140E0B 0%, #3E2418 32%, #9A4A2E 56%, #F08A4E 78%, #FFD58E 100%);
+  --tint-hero:         linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(242, 110, 120, .10));
+  --glow-warm:         rgba(240, 120, 70, .24);
+  --glow-cool:         rgba(62, 36, 24, .55);
+
+  /* Project card covers (Side Quests) and dossier banners */
+  --cover-1:  linear-gradient(160deg, #33221A, #B8503C 58%, #FFC766);
+  --cover-2:  linear-gradient(160deg, #1E1A22, #6E3A5A 55%, #F7884A);
+  --cover-3:  linear-gradient(160deg, #2A1A12, #8A5A36 55%, #FFB36B);
+  --banner-1: linear-gradient(115deg, #211712 0%, #9A4A2E 55%, #FF9E5E 100%);
+  --banner-2: linear-gradient(115deg, #1E1A22 0%, #6E3A5A 55%, #F3918F 100%);
+  --banner-3: linear-gradient(115deg, #2A1A12 0%, #B8503C 50%, #FFD08A 100%);
+
+  /* ---- City skyline -------------------------------------------------------- */
+  --sun-gradient:        linear-gradient(180deg, #FFF4D2 0%, #FFC46A 58%, #EE6E5A 100%);
+  --sun-glow:            rgba(255, 190, 130, .35);
+  --sun-stripe:          #B8503C;
+  --skyline-far:         #6A3A2A;
+  --skyline-snow:        #F6E3D2;
+  --skyline-mid:         #3A2218;
+  --stupa-dome:          #EFE0CF;
+  --tower-body:          #1B120E;
+  --landmark-gold:       #F2C06A;
+  --landmark-gold-dark:  #B47F38;
+  --window-light:        #FFC97E;
+}

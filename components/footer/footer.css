@@ -12,15 +12,15 @@
   padding: 34px var(--space-page);
   font-size: 14px;
   font-weight: 700;
-  color: var(--color-lilac);
+  color: var(--color-text);
   border-top: 1px solid var(--line-soft);
 }
 
 .site-footer__logo {
   width: 44px;
-  color: var(--color-butter);
+  color: var(--color-headline);
 }
 
 .site-footer__link:hover {
-  color: var(--color-pink);
+  color: var(--color-accent);
 }

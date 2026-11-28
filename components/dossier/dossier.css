@@ -23,12 +23,12 @@
   border-radius: calc(var(--radius-card) + 6px);
 }
 
-.dossier-card--experience { background: linear-gradient(115deg, #2A2346 0%, #7A3E7F 55%, #E07A8E 100%); }
-.dossier-card--education  { background: linear-gradient(115deg, #1F2D52 0%, #3F6E9E 55%, #9FD4D0 100%); }
-.dossier-card--toolkit    { background: linear-gradient(115deg, #3B1E3F 0%, #A2476B 50%, #F7B77F 100%); }
+.dossier-card--experience { background: var(--banner-1); }
+.dossier-card--education  { background: var(--banner-2); }
+.dossier-card--toolkit    { background: var(--banner-3); }
 
 .dossier-card__eyebrow {
-  color: var(--color-butter);
+  color: var(--color-headline);
 }
 
 .dossier-card__title {
@@ -44,7 +44,7 @@
 }
 
 .dossier-card__text strong {
-  color: var(--color-butter);
+  color: var(--color-headline);
 }
 
 .dossier-card .btn {
@@ -63,7 +63,7 @@
   font-size: 15px;
   line-height: 1.45;
   color: var(--color-white);
-  background: rgba(17, 17, 23, .35);
+  background: color-mix(in srgb, var(--color-bg) 35%, transparent);
   border-radius: 12px;
 }
 
@@ -73,7 +73,7 @@
   font-size: 12px;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--color-butter);
+  color: var(--color-headline);
 }
 
 .dossier-card__chips {
@@ -87,7 +87,7 @@
   font-size: 14px;
   font-weight: 700;
   color: var(--color-white);
-  background: rgba(17, 17, 23, .35);
+  background: color-mix(in srgb, var(--color-bg) 35%, transparent);
   border-radius: 999px;
 }
 

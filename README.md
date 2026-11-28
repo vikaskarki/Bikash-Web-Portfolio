@@ -1,6 +1,6 @@
 # Bikash Karki - Portfolio
 
-A story-driven, scroll-animated portfolio told like a game in chapters. It uses a Vice City–style pastel palette on deep navy.
+A story-driven, scroll-animated portfolio told like a game in chapters. Its "Golden Hour Cognac" palette pairs espresso and cognac from the photos with a bright cream-to-raspberry gradient.
 
 **Live:** https://vikaskarki.github.io/Claude-Code-Web-Portfolio/
 
@@ -32,9 +32,10 @@ portfolio/
 │   ├── icons/favicon.svg
 │   └── photos/                   ← web-sized photos (originals are not in the repo)
 ├── styles/base/                  ← site-wide styles, loaded first
-│   ├── variables.css             ← colours, gradients, fonts, fluid sizes (edit the palette here)
+│   ├── variables.css             ← fonts, fluid sizes, radii, motion
+│   ├── theme.css                 ← every colour and gradient (swap this file to change the palette)
 │   ├── reset.css                 ← browser reset, page background, Lenis helpers
-│   ├── typography.css            ← .text-display, .text-sunset, .text-eyebrow
+│   ├── typography.css            ← .text-display, .text-gradient, .text-eyebrow
 │   ├── buttons.css               ← .btn, .btn--peach, .btn--ghost
 │   └── utilities.css             ← .visually-hidden, [data-reveal]
 ├── components/                   ← one folder per section: its CSS and JS side by side
@@ -65,7 +66,8 @@ portfolio/
 | I want to change… | Edit |
 |---|---|
 | Any text, link or project | `index.html`: every section has a comment banner naming its files |
-| Colours, gradients or fonts | `styles/base/variables.css` |
+| Colours or gradients | `styles/base/theme.css` (components only use its role names, like `--color-accent`) |
+| Fonts or sizes | `styles/base/variables.css` |
 | A photo | Add the original to `tools/photo-grade.py`'s `JOBS` list and re-run it (see "Photo editing" below), or change the `src` in `index.html` |
 | The BK monogram | `index.html` → `<path id="bk-monogram">` (used by the logo, preloader and hero mask) |
 | How fast the BK reveal plays | `components/hero/hero.js` → `end: '+=180%'` (bigger = slower) |

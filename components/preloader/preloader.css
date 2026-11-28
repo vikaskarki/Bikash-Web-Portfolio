@@ -11,7 +11,7 @@
   z-index: 100;
   display: grid;
   place-items: center;
-  background: var(--color-night);
+  background: var(--color-bg);
 }
 
 .preloader__inner {
@@ -50,7 +50,7 @@
 .preloader__bar-fill {
   display: block;
   height: 100%;
-  background: var(--color-pink);
+  background: var(--color-accent);
   transform: scaleX(var(--progress, 0));
   transform-origin: left;
   transition: transform .3s linear;
@@ -60,5 +60,5 @@
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .3em;
-  color: var(--color-lilac);
+  color: var(--color-text);
 }

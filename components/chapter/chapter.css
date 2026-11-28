@@ -28,7 +28,7 @@
 
 .chapter__name {
   font-size: var(--size-title);
-  color: var(--color-butter);
+  color: var(--color-headline);
 }
 
 .chapter__quote {
@@ -37,12 +37,12 @@
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -.01em;
-  color: var(--color-pink);
+  color: var(--color-accent);
 }
 
 .chapter__story {
   max-width: 34ch;
-  color: var(--color-blush);
+  color: var(--color-text-bright);
 }
 
 /* ---- Collage frames ------------------------------------------------------- */
@@ -61,7 +61,7 @@
 
 /* Thin butter border on the accent frame, like the reference collage */
 .chapter__frame--outlined {
-  outline: 2px solid var(--color-butter);
+  outline: 2px solid var(--color-headline);
   outline-offset: -2px;
 }
 

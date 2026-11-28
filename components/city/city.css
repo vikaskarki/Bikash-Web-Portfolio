@@ -11,7 +11,7 @@
 .city {
   position: relative;
   overflow: hidden;
-  background: var(--color-night);
+  background: var(--color-bg);
 }
 
 /* ---- Sky and skyline ----------------------------------------------------- */
@@ -29,8 +29,8 @@
   width: clamp(160px, 22vw, 340px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: linear-gradient(180deg, #FFF3B8 0%, #FFB37A 60%, #F17C8F 100%);
-  box-shadow: 0 0 120px 40px rgba(255, 179, 122, .35);
+  background: var(--sun-gradient);
+  box-shadow: 0 0 120px 40px var(--sun-glow);
   transform: translateX(-50%);
 }
 
@@ -39,7 +39,7 @@
   content: "";
   position: absolute;
   inset: 55% 0 0;
-  background: repeating-linear-gradient(180deg, transparent 0 10px, #E06C8B 10px 16px);
+  background: repeating-linear-gradient(180deg, transparent 0 10px, var(--sun-stripe) 10px 16px);
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
 }
 
@@ -67,12 +67,12 @@
   font-weight: 800;
   line-height: 1;
   letter-spacing: -.02em;
-  color: var(--color-pink);
+  color: var(--color-accent);
 }
 
 .city__story {
   margin-top: 26px;
   font-size: clamp(18px, 1.7vw, 25px);
   line-height: 1.5;
-  color: var(--color-blush);
+  color: var(--color-text-bright);
 }

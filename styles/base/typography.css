@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Typography helpers
    ========================================================================== */
 
@@ -11,9 +11,9 @@
   text-transform: uppercase;
 }
 
-/* Sunset gradient fill for big words */
-.text-sunset {
-  background: var(--gradient-sunset);
+/* Theme gradient fill for big words (--gradient-headline) */
+.text-gradient {
+  background: var(--gradient-headline);
   -webkit-background-clip: text;
           background-clip: text;
   color: transparent;
@@ -26,5 +26,5 @@
   font-weight: 800;
   letter-spacing: .32em;
   text-transform: uppercase;
-  color: var(--color-peach);
+  color: var(--color-label);
 }

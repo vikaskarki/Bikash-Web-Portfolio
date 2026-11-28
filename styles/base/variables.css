@@ -1,29 +1,9 @@
 /* ==========================================================================
-   Design tokens - "Vice City" pastel palette on deep night navy.
-   Every colour, font and spacing value used by the site lives here.
+   Design tokens - fonts, fluid sizes, radii and motion.
+   Colours live in theme.css (one file = one palette).
    ========================================================================== */
 
 :root {
-  /* ---- Colours ---------------------------------------------------------- */
-  --color-night:      #111117;  /* page background */
-  --color-night-soft: #1B1A2E;  /* raised panels */
-  --color-dusk:       #2A2346;  /* purple panels, gradient end */
-
-  --color-pink:       #FFB0C4;  /* pill buttons, quotes */
-  --color-pink-hot:   #D7587F;  /* accents, hover */
-  --color-butter:     #FFF9CB;  /* big names, headlines */
-  --color-peach:      #F7C49A;  /* small labels, buttons */
-  --color-lilac:      #C9C6D8;  /* body text on dark */
-  --color-blush:      #F9E8EE;  /* light text */
-  --color-white:      #FFFFFF;
-
-  /* The signature sunset - used on big headlines and feature cards */
-  --gradient-sunset: linear-gradient(180deg, #FFF9CB 0%, #F7C49A 35%, #F593B2 68%, #B26BC4 100%);
-  --gradient-card:   linear-gradient(160deg, #6A3D8F 0%, #C0557F 55%, #F59A7C 100%);
-  --gradient-sky:    linear-gradient(180deg, #2A2346 0%, #6B3F7A 35%, #E06C8B 62%, #F7A879 80%, #FFD9A0 100%);
-
-  --line-soft: rgba(249, 232, 238, .14);
-
   /* ---- Fonts -------------------------------------------------------------
      Anton  → tall condensed display type (names, big headlines)
      Nunito → rounded, friendly body type                                  */
@@ -35,7 +15,7 @@
   --size-mega:    clamp(64px, 11.5vw, 200px);       /* hero name, finale */
   --size-huge:    clamp(52px, 10.5vw, 170px);       /* tagline */
   --size-title:   clamp(44px, 6.4vw, 104px);        /* chapter names */
-  --size-quote:   clamp(26px, 3.2vw, 48px);         /* pink quotes */
+  --size-quote:   clamp(26px, 3.2vw, 48px);         /* chapter quotes */
   --size-body:    clamp(16px, 1.25vw, 19px);
 
   --radius-card: 18px;

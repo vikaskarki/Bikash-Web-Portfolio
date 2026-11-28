@@ -10,8 +10,8 @@
   padding: clamp(100px, 12vw, 180px) var(--space-page) clamp(70px, 8vw, 110px);
   overflow: hidden;
   background:
-    radial-gradient(60% 50% at 80% 20%, rgba(215, 88, 127, .22), transparent 70%),
-    radial-gradient(60% 60% at 0% 100%, rgba(106, 61, 143, .35), transparent 70%);
+    radial-gradient(60% 50% at 80% 20%, var(--glow-warm), transparent 70%),
+    radial-gradient(60% 60% at 0% 100%, var(--glow-cool), transparent 70%);
 }
 
 .contact__layout {
@@ -25,7 +25,7 @@
 .postcard {
   position: relative;
   padding: 14px 14px 64px;
-  background: var(--color-blush);
+  background: var(--color-text-bright);
   border-radius: 6px;
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7);
   transform: rotate(-4deg);
@@ -51,7 +51,7 @@
   font-family: var(--font-display);
   font-size: 30px;
   text-transform: uppercase;
-  color: var(--color-pink-hot);
+  color: var(--color-accent-strong);
 }
 
 /* Little stamp in the corner */
@@ -68,8 +68,8 @@
   line-height: 1.1;
   letter-spacing: .1em;
   text-align: center;
-  color: var(--color-dusk);
-  border: 2px dashed var(--color-dusk);
+  color: var(--color-bg-deep);
+  border: 2px dashed var(--color-bg-deep);
   border-radius: 50%;
   transform: rotate(12deg);
 }
@@ -84,7 +84,7 @@
   max-width: 38ch;
   margin-bottom: 30px;
   font-size: clamp(18px, 1.5vw, 22px);
-  color: var(--color-blush);
+  color: var(--color-text-bright);
 }
 
 /* ---- Phone ---------------------------------------------------------------- */

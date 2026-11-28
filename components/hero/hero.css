@@ -12,7 +12,7 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: var(--color-night);
+  background: var(--color-bg);
 }
 
 /* ---- Photo ---------------------------------------------------------------- */
@@ -31,9 +31,9 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, rgba(17, 17, 23, .85) 0%, rgba(17, 17, 23, 0) 45%),
-    linear-gradient(90deg, rgba(17, 17, 23, .55) 0%, rgba(17, 17, 23, 0) 50%),
-    linear-gradient(180deg, rgba(106, 61, 143, .25), rgba(215, 88, 127, .12));
+    linear-gradient(0deg, color-mix(in srgb, var(--color-bg) 85%, transparent) 0%, transparent 45%),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 55%, transparent) 0%, transparent 50%),
+    var(--tint-hero);
 }
 
 /* ---- BK window mask (SVG on top of the photo) -------------------------- */
@@ -47,6 +47,11 @@
 
 .hero__mask-outline {
   opacity: 0;
+}
+
+/* Without scroll animation the mask would hide the photo, so drop it */
+@media (prefers-reduced-motion: reduce) {
+  .hero__mask { display: none; }
 }
 
 /* ---- Wordmark and roles -------------------------------------------------- */
@@ -89,14 +94,14 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .3em;
-  color: var(--color-blush);
+  color: var(--color-text-bright);
 }
 
 .hero__scroll-hint::after {
   content: "";
   width: 1px;
   height: 34px;
-  background: linear-gradient(var(--color-pink), transparent);
+  background: linear-gradient(var(--color-accent), transparent);
   animation: hero-scroll-line 1.8s var(--ease-out) infinite;
 }
 

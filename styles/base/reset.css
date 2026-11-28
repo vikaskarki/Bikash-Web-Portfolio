@@ -11,7 +11,7 @@
 }
 
 html {
-  background: var(--color-night);
+  background: var(--color-bg);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -24,8 +24,8 @@ body {
   font-family: var(--font-body);
   font-size: var(--size-body);
   line-height: 1.6;
-  color: var(--color-lilac);
-  background: var(--color-night);
+  color: var(--color-text);
+  background: var(--color-bg);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -39,11 +39,11 @@ ul { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
 :focus-visible {
-  outline: 2px solid var(--color-pink);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
-::selection { background: var(--color-pink); color: var(--color-night); }
+::selection { background: var(--color-accent); color: var(--color-bg); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
