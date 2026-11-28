@@ -353,20 +353,38 @@
           <path fill="#F3D9E4" opacity=".55" d="M600 98L640 58L676 92L656 86L640 98L622 88Z M1068 120L1100 88L1130 118L1112 112L1100 122L1086 112Z M296 140L320 118L342 138L320 132Z"/>
         </svg>
 
-        <!-- Middle: valley hills with a stupa -->
+        <!-- Middle: valley hills with Swayambhunath stupa on its hilltop -->
         <svg class="city__layer" data-depth="0.5" viewBox="0 0 1440 400" preserveAspectRatio="none">
-          <path fill="#4A2A5E" d="M0 400V300C140 262 260 286 380 270S640 240 760 262 1020 300 1140 276 1360 250 1440 262V400Z"/>
-          <g fill="#4A2A5E">
-            <path d="M650 262a70 52 0 0 1 140 0Z"/>
-            <rect x="700" y="196" width="40" height="24"/>
-            <path d="M708 196L720 120L732 196Z"/>
+          <path fill="#4A2A5E" d="M0 400V300C120 270 220 282 330 274C420 268 470 252 520 258C560 262 600 262 640 258C700 252 760 262 860 276C980 292 1060 296 1140 278C1240 256 1340 250 1440 262V400Z"/>
+
+          <!-- Swayambhunath: white dome, square harmika with the Buddha eyes,
+               13-ring golden spire, parasol, and prayer flags -->
+          <g class="landmark landmark--swayambhu">
+            <g stroke="#F3D9E4" stroke-width="1" opacity=".55" fill="none">
+              <path d="M570 96Q520 170 470 258"/><path d="M570 96Q620 170 670 258"/>
+            </g>
+            <g opacity=".9">
+              <rect x="531" y="140" width="6" height="5" fill="#6FA8DC"/><rect x="513" y="170" width="6" height="5" fill="#F9E8EE"/><rect x="497" y="200" width="6" height="5" fill="#E06C6C"/><rect x="483" y="228" width="6" height="5" fill="#7BC47F"/>
+              <rect x="603" y="140" width="6" height="5" fill="#F7D36B"/><rect x="621" y="170" width="6" height="5" fill="#6FA8DC"/><rect x="637" y="200" width="6" height="5" fill="#F9E8EE"/><rect x="651" y="228" width="6" height="5" fill="#E06C6C"/>
+            </g>
+            <rect x="496" y="250" width="148" height="12" fill="#5B3470"/>
+            <path d="M506 252a64 50 0 0 1 128 0Z" fill="#D8C6DF"/>
+            <rect x="550" y="184" width="40" height="22" fill="#D9A441"/>
+            <path d="M556 193q5-4 10 0q-5 3-10 0Z M574 193q5-4 10 0q-5 3-10 0Z" fill="#2A2346"/>
+            <path d="M566 199q4 4 8 0" fill="none" stroke="#2A2346" stroke-width="1.4"/>
+            <path d="M552 184L563 120H577L588 184Z" fill="#E8B96A"/>
+            <g stroke="#B9833A" stroke-width="1.2">
+              <path d="M554 176H586M556 168H584M557 160H583M559 152H581M560 144H580M562 136H578M563 128H577"/>
+            </g>
+            <path d="M556 120Q570 106 584 120Z" fill="#E8B96A"/>
+            <path d="M568 108L570 92L572 108Z" fill="#E8B96A"/>
           </g>
-          <path fill="#FFD9A0" opacity=".8" d="M714 206h12v8h-12z"/>
         </svg>
 
-        <!-- Near: Patan Durbar Square-style pagodas and rooftops -->
+        <!-- Near: Pashupatinath, a Patan-style pagoda, Dharahara and rooftops -->
         <svg class="city__layer" data-depth="0.9" viewBox="0 0 1440 400" preserveAspectRatio="none">
           <defs>
+            <!-- Multi-tier Newari pagoda, drawn around x = 0 with its base at y = 400 -->
             <g id="pagoda">
               <rect x="-95" y="340" width="190" height="60"/>
               <rect x="-72" y="312" width="144" height="28"/>
@@ -379,16 +397,59 @@
               <path d="M-7 138H7L0 92Z"/>
             </g>
           </defs>
-          <g fill="#111117">
-            <path d="M0 400V336H70V310H130V336H190V300H250V336H420V318H480V290H540V336H900V312H960V286H1020V336H1300V306H1360V336H1440V400Z"/>
-            <use href="#pagoda" transform="translate(330 0)"/>
-            <use href="#pagoda" transform="translate(1160 400) scale(.78) translate(0 -400)"/>
-            <use href="#pagoda" transform="translate(760 400) scale(.55) translate(0 -400)"/>
+
+          <!-- Ground and low rooftops (gaps left for the landmarks) -->
+          <path fill="#111117" d="M0 400V338H54V314H112V338H160V326H196V346H404V330H452V312H508V336H640V324H700V336H820V316H870V336H1010V350H1110V336H1180V318H1236V340H1350V308H1400V330H1440V400Z"/>
+
+          <!-- Pashupatinath: two-tier gilded pagoda roof on a stepped plinth -->
+          <g class="landmark landmark--pashupatinath">
+            <g fill="#111117">
+              <rect x="196" y="346" width="208" height="54"/>
+              <rect x="214" y="330" width="172" height="16"/>
+              <rect x="236" y="286" width="128" height="44"/>
+              <rect x="268" y="230" width="64" height="30"/>
+            </g>
+            <path d="M200 292H400L350 252H250Z" fill="#B9833A"/>
+            <path d="M200 292H400L394 286H206Z" fill="#E8B96A"/>
+            <path d="M236 236H364L326 204H274Z" fill="#B9833A"/>
+            <path d="M236 236H364L359 231H241Z" fill="#E8B96A"/>
+            <g fill="#E8B96A">
+              <path d="M290 204H310L305 194H295Z"/>
+              <circle cx="300" cy="186" r="9"/>
+              <path d="M294 178H306L300 152Z"/>
+              <rect x="246" y="300" width="10" height="18" opacity=".7"/>
+              <rect x="294" y="300" width="12" height="30" opacity=".85"/>
+              <rect x="344" y="300" width="10" height="18" opacity=".7"/>
+            </g>
           </g>
+
+          <!-- Patan Durbar Square-style pagodas -->
+          <g fill="#111117">
+            <use href="#pagoda" transform="translate(760 400) scale(.6) translate(0 -400)"/>
+            <use href="#pagoda" transform="translate(1300 400) scale(.74) translate(0 -400)"/>
+          </g>
+
+          <!-- Dharahara: tall white tower with a balcony and a bronze dome -->
+          <g class="landmark landmark--dharahara">
+            <rect x="1022" y="330" width="76" height="70" fill="#111117"/>
+            <path d="M1036 330L1046 150H1074L1084 330Z" fill="#1E1A2C"/>
+            <rect x="1034" y="144" width="52" height="8" fill="#111117"/>
+            <path d="M1036 144V136H1084V144" fill="none" stroke="#111117" stroke-width="2"/>
+            <path d="M1050 136L1052 112H1068L1070 136Z" fill="#1E1A2C"/>
+            <path d="M1050 112a10 12 0 0 1 20 0Z" fill="#B9833A"/>
+            <path d="M1058 100H1062L1060 74Z" fill="#E8B96A"/>
+            <g fill="#FFC98A" opacity=".8">
+              <rect x="1057" y="170" width="6" height="12"/><rect x="1057" y="210" width="6" height="12"/>
+              <rect x="1057" y="250" width="6" height="12"/><rect x="1057" y="290" width="6" height="12"/>
+            </g>
+          </g>
+
+          <!-- Lit windows -->
           <g fill="#FFC98A" opacity=".75">
-            <rect x="318" y="262" width="8" height="12"/><rect x="334" y="262" width="8" height="12"/>
-            <rect x="1150" y="300" width="7" height="10"/><rect x="1164" y="300" width="7" height="10"/>
-            <rect x="80" y="320" width="6" height="8"/><rect x="496" y="302" width="6" height="8"/><rect x="972" y="300" width="6" height="8"/>
+            <rect x="748" y="350" width="6" height="8"/><rect x="766" y="350" width="6" height="8"/>
+            <rect x="1290" y="330" width="7" height="10"/><rect x="1304" y="330" width="7" height="10"/>
+            <rect x="74" y="322" width="6" height="8"/><rect x="470" y="320" width="6" height="8"/>
+            <rect x="842" y="324" width="6" height="8"/><rect x="1206" y="326" width="6" height="8"/>
           </g>
         </svg>
       </div>

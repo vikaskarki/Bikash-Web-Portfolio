@@ -1,6 +1,8 @@
 /* ==========================================================================
    City - "Lalitpur, Nepal." over a sunset sky with layered hills and
-   pagoda-temple silhouettes that move at different speeds on scroll.
+   Kathmandu Valley landmarks (Swayambhunath, Pashupatinath, Dharahara and
+   Patan-style pagodas) that move at different speeds on scroll.
+   The landmarks are inline SVG in index.html, grouped as .landmark--<name>.
    (The reference site's "Vice City, USA." section.)
    Markup: index.html → <section class="city" id="about">
    Behaviour: components/city/city.js (layer parallax via data-depth)
