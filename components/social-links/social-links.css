@@ -1,37 +1,37 @@
 /* ==========================================================================
-   Social links — row of tiles in the Contact section
-   Each tile: brand icon (top left), ↗ (top right), network name + handle.
-   To add a network, copy one <li class="social-links__item"> in index.html,
-   then change the href, the icon <svg> and the text.
+   Social links — LinkedIn · GitHub · Facebook · Instagram tiles under the
+   contact postcard. Each tile: brand icon, ↗, network name and handle.
+   To add a network, copy one <li class="social-links__item"> in index.html
+   and change the href, the <svg> icon and the text.
    Markup: index.html → <ul class="social-links">
    ========================================================================== */
 
 .social-links {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: calc(var(--u) * 14);
-  margin-top: calc(var(--u) * 56);
-  list-style: none;
+  gap: 14px;
+  margin-top: clamp(60px, 8vw, 110px);
 }
 
 .social-links__link {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: calc(var(--u) * 150);
-  padding: calc(var(--u) * 22);
-  color: var(--color-charcoal);
-  border: 1px solid rgba(28, 28, 31, .18);
-  border-radius: calc(var(--u) * 14);
+  min-height: 150px;
+  padding: 22px;
+  color: var(--color-blush);
+  background: var(--color-night-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
   transition: transform .4s var(--ease-out), background .35s, color .35s, border-color .35s;
 }
 
 .social-links__link:hover,
 .social-links__link:focus-visible {
-  transform: translateY(calc(var(--u) * -6));
-  color: var(--color-ivory);
-  background: var(--color-wine);
-  border-color: var(--color-wine);
+  transform: translateY(-6px);
+  color: var(--color-night);
+  background: var(--color-pink);
+  border-color: var(--color-pink);
 }
 
 .social-links__top {
@@ -41,12 +41,12 @@
 }
 
 .social-links__icon {
-  width: calc(var(--u) * 30);
-  height: calc(var(--u) * 30);
+  width: 30px;
+  height: 30px;
 }
 
 .social-links__arrow {
-  font-size: calc(var(--u) * 18);
+  font-size: 18px;
   transition: transform .4s var(--ease-out);
 }
 
@@ -56,42 +56,34 @@
 
 .social-links__name {
   display: block;
-  font-size: calc(var(--u) * 22);
-  font-weight: 500;
-  letter-spacing: -.02em;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .social-links__handle {
   display: block;
-  margin-top: calc(var(--u) * 4);
-  font-size: calc(var(--u) * 13);
-  opacity: .65;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: .7;
+  overflow-wrap: anywhere;
 }
 
 /* ---- Phone: 2 × 2 grid ---------------------------------------------------- */
 @media (max-width: 760px) {
   .social-links {
     grid-template-columns: 1fr 1fr;
-    gap: calc(var(--u) * 10);
-    margin-top: calc(var(--u) * 36);
+    gap: 10px;
   }
 
   .social-links__link {
-    min-height: calc(var(--u) * 130);
-    padding: calc(var(--u) * 16);
-  }
-
-  .social-links__icon {
-    width: calc(var(--u) * 26);
-    height: calc(var(--u) * 26);
+    min-height: 130px;
+    padding: 16px;
   }
 
   .social-links__name {
-    font-size: calc(var(--u) * 18);
-  }
-
-  .social-links__handle {
-    font-size: calc(var(--u) * 12);
-    overflow-wrap: anywhere;
+    font-size: 24px;
   }
 }

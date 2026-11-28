@@ -1,45 +1,48 @@
 /* ==========================================================================
    Buttons
-   <a class="btn">Label <span class="btn__arrow">↗</span></a>
-   Variants: .btn--outline (transparent with a border)
+   .btn            → pink pill ("Enter the City")
+   .btn--peach     → peach pill on cards ("Play →")
+   .btn--ghost     → outlined pill on dark
+   <a class="btn">Label <span class="btn__arrow">→</span></a>
    ========================================================================== */
 
 .btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: calc(var(--u) * 8);
-  background: var(--color-wine);
-  color: var(--color-ivory);
-  border-radius: calc(var(--u) * 999);
-  font-size: calc(var(--u) * 14);
-  font-weight: 500;
+  gap: 10px;
+  padding: 13px 26px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-night);
+  background: var(--color-pink);
+  border-radius: 999px;
   white-space: nowrap;
-  transition: transform .3s, background .3s, box-shadow .3s, color .3s;
+  transition: transform .3s var(--ease-out), background .3s, color .3s;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
-  background: var(--color-wine-dark);
-  box-shadow: 0 6px 18px rgba(28, 28, 31, .25);
+  transform: translateY(-2px);
+  background: var(--color-butter);
 }
 
 .btn__arrow {
   display: inline-block;
-  transition: transform .35s var(--ease-out);
+  transition: transform .3s var(--ease-out);
 }
 
-.btn:hover .btn__arrow {
-  transform: translate(2px, -2px);
-}
+.btn:hover .btn__arrow { transform: translateX(4px); }
 
-.btn--outline {
+.btn--peach { background: var(--color-peach); }
+
+.btn--ghost {
+  color: var(--color-blush);
   background: transparent;
-  color: var(--color-charcoal);
-  border: 1px solid rgba(28, 28, 31, .3);
+  border: 1.5px solid var(--line-soft);
 }
 
-.btn--outline:hover {
-  background: var(--color-charcoal);
-  color: var(--color-ivory);
+.btn--ghost:hover {
+  color: var(--color-night);
+  background: var(--color-pink);
+  border-color: var(--color-pink);
 }

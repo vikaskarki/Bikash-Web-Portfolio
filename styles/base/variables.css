@@ -1,51 +1,45 @@
 /* ==========================================================================
-   Design tokens
-   Every colour, font and size used across the site is defined here.
-   Change a value once and it updates everywhere.
+   Design tokens — "Vice City" pastel palette on deep night navy.
+   Every colour, font and spacing value used by the site lives here.
    ========================================================================== */
 
 :root {
-  /* ---- Sizing unit -------------------------------------------------------
-     The layout was designed on a 1440px-wide artboard.
-     1 unit = 1px of that artboard, scaled to the screen width
-     (capped at 1.333px so it doesn't grow forever on huge screens).
-     Usage: width: calc(var(--u) * 340);  →  340 artboard pixels.
-     On phones (see bottom of this file) the artboard becomes 390px wide. */
-  --u: min(calc(100vw / 1440), 1.333px);
+  /* ---- Colours ---------------------------------------------------------- */
+  --color-night:      #111117;  /* page background */
+  --color-night-soft: #1B1A2E;  /* raised panels */
+  --color-dusk:       #2A2346;  /* purple panels, gradient end */
 
-  /* ---- Brand colours: burgundy and grey ------------------------------- */
-  --color-charcoal:      #1C1C1F;  /* dark sections, main text on light */
-  --color-charcoal-deep: #141416;
-  --color-slate:         #2E2E33;  /* cards on dark backgrounds */
-  --color-wine:          #6E1E2B;  /* buttons, primary burgundy */
-  --color-wine-dark:     #561722;  /* button hover */
-  --color-burgundy:      #A33447;  /* small accents: dots, icons */
-  --color-rose:          #D07A86;  /* accent text on dark backgrounds */
-
-  /* ---- Neutrals --------------------------------------------------------- */
-  --color-ivory:      #F2EFEA;  /* text on dark backgrounds */
-  --color-paper:      #E4E1DD;  /* light section backgrounds (hero, contact) */
-  --color-stone:      #D3D0CB;  /* hero stats frame */
-  --color-sand:       #DCD9D5;  /* light card in highlights */
-  --color-grey:       #A8A5A0;  /* secondary text on dark */
-  --color-grey-dark:  #5A5A5F;  /* muted text on dark, unfilled statement words */
-  --color-text-body:  #3A3A3E;  /* paragraph text on light */
-  --color-text-muted: #6B7280;  /* small labels on light */
+  --color-pink:       #FFB0C4;  /* pill buttons, quotes */
+  --color-pink-hot:   #D7587F;  /* accents, hover */
+  --color-butter:     #FFF9CB;  /* big names, headlines */
+  --color-peach:      #F7C49A;  /* small labels, buttons */
+  --color-lilac:      #C9C6D8;  /* body text on dark */
+  --color-blush:      #F9E8EE;  /* light text */
   --color-white:      #FFFFFF;
 
-  /* ---- Hairlines (borders on dark sections) --------------------------- */
-  --line-soft:   rgba(242, 239, 234, .16);
-  --line-strong: rgba(242, 239, 234, .28);
+  /* The signature sunset — used on big headlines and feature cards */
+  --gradient-sunset: linear-gradient(180deg, #FFF9CB 0%, #F7C49A 35%, #F593B2 68%, #B26BC4 100%);
+  --gradient-card:   linear-gradient(160deg, #6A3D8F 0%, #C0557F 55%, #F59A7C 100%);
+  --gradient-sky:    linear-gradient(180deg, #2A2346 0%, #6B3F7A 35%, #E06C8B 62%, #F7A879 80%, #FFD9A0 100%);
 
-  /* ---- Fonts ------------------------------------------------------------ */
-  --font-body:    'Inter Tight', system-ui, sans-serif;
-  --font-display: 'Archivo', 'Inter Tight', sans-serif;
+  --line-soft: rgba(249, 232, 238, .14);
 
-  /* ---- Motion ----------------------------------------------------------- */
+  /* ---- Fonts -------------------------------------------------------------
+     Anton  → tall condensed display type (names, big headlines)
+     Nunito → rounded, friendly body type                                  */
+  --font-display: 'Anton', 'Impact', sans-serif;
+  --font-body:    'Nunito', system-ui, sans-serif;
+
+  /* ---- Fluid sizes (scale smoothly from phone to desktop) --------------- */
+  --space-page:   clamp(20px, 6vw, 96px);           /* left/right page padding */
+  --size-mega:    clamp(64px, 11.5vw, 200px);       /* hero name, finale */
+  --size-huge:    clamp(52px, 10.5vw, 170px);       /* tagline */
+  --size-title:   clamp(44px, 6.4vw, 104px);        /* chapter names */
+  --size-quote:   clamp(26px, 3.2vw, 48px);         /* pink quotes */
+  --size-body:    clamp(16px, 1.25vw, 19px);
+
+  --radius-card: 18px;
+
+  /* ---- Motion ------------------------------------------------------------ */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
-}
-
-/* Phones: switch the artboard to 390px wide */
-@media (max-width: 760px) {
-  :root { --u: calc(100vw / 390); }
 }

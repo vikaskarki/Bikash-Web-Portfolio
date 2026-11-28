@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Tagline — huge sunset-gradient headline right after the hero:
+   "BUILT IN LALITPUR / SHIPPED / WORLDWIDE"
+   (the reference site's "COMING NOVEMBER 19TH 2026" moment)
+   Markup: index.html → <section class="tagline" id="story">
+   Behaviour: components/tagline/tagline.js
+   ========================================================================== */
+
+.tagline {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 120px var(--space-page);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Soft purple glow behind the words */
+.tagline::before {
+  content: "";
+  position: absolute;
+  inset: 15% 10%;
+  background: radial-gradient(closest-side, rgba(178, 107, 196, .28), transparent);
+  filter: blur(20px);
+}
+
+.tagline__inner {
+  position: relative;
+}
+
+.tagline__eyebrow {
+  margin-bottom: 28px;
+}
+
+.tagline__headline {
+  font-size: var(--size-huge);
+  line-height: .9;
+  /* taller-than-text gradient so tagline.js can slide it for a shimmer */
+  background-size: 100% 200%;
+  background-position: 50% 0%;
+}
+
+.tagline__roles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 28px;
+  margin-top: 36px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--color-lilac);
+}
+
+.tagline__roles li::before {
+  content: "◆";
+  margin-right: 12px;
+  font-size: 9px;
+  color: var(--color-pink);
+  vertical-align: middle;
+}

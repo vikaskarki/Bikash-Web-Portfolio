@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Side Quests — Chapter 03 · The Builder (projects)
+     .quest-card      → three "trailer" cards with a round play button
+     .feature-card    → big sunset-gradient card for the flagship project
+     .quest-list      → smaller extra projects
+   To add a project, copy a <li class="quest-card"> or <li class="quest-list__item">.
+   Markup: index.html → <section class="side-quests" id="side-quests">
+   ========================================================================== */
+
+.side-quests {
+  padding: clamp(100px, 12vw, 180px) var(--space-page);
+}
+
+.side-quests__header {
+  max-width: 760px;
+  margin-bottom: clamp(40px, 5vw, 70px);
+}
+
+.side-quests__title {
+  margin: 18px 0 20px;
+  font-size: var(--size-title);
+  color: var(--color-butter);
+}
+
+.side-quests__intro {
+  color: var(--color-blush);
+}
+
+/* ---- Trailer-style cards -------------------------------------------------- */
+.quest-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 1.6vw, 24px);
+}
+
+.quest-card__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 4 / 5;
+  padding: 26px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  isolation: isolate;
+}
+
+/* Each card's cover is a gradient + a giant faint initial (set per card) */
+.quest-card__cover {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: transform .8s var(--ease-out);
+}
+
+.quest-card__cover::after {
+  content: attr(data-initial);
+  position: absolute;
+  right: -4%;
+  top: -6%;
+  font-family: var(--font-display);
+  font-size: 260px;
+  line-height: 1;
+  color: rgba(255, 255, 255, .12);
+}
+
+.quest-card__link:hover .quest-card__cover {
+  transform: scale(1.06);
+}
+
+.quest-card__cover--sunset { background: linear-gradient(160deg, #6A3D8F, #D7587F 60%, #F7A879); }
+.quest-card__cover--ocean  { background: linear-gradient(160deg, #2B3A7A, #4B8FB8 55%, #9FE0D8); }
+.quest-card__cover--neon   { background: linear-gradient(160deg, #3A1F5C, #9B3FA8 55%, #FFB0C4); }
+
+/* Round white play button in the middle */
+.quest-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  color: var(--color-night);
+  background: var(--color-white);
+  transform: translate(-50%, -60%);
+  transition: transform .4s var(--ease-out), background .3s;
+}
+
+.quest-card__link:hover .quest-card__play {
+  transform: translate(-50%, -60%) scale(1.1);
+  background: var(--color-butter);
+}
+
+.quest-card__label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  opacity: .85;
+}
+
+.quest-card__title {
+  margin-top: 6px;
+  font-size: clamp(28px, 2.6vw, 40px);
+  color: var(--color-white);
+}
+
+/* ---- Flagship feature card ---------------------------------------------- */
+.feature-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  margin-top: clamp(40px, 5vw, 70px);
+  padding: clamp(26px, 4vw, 56px);
+  border-radius: calc(var(--radius-card) + 6px);
+  background: var(--gradient-card);
+}
+
+.feature-card__visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: clamp(16px, 2vw, 26px);
+  border-radius: var(--radius-card);
+  background: rgba(17, 17, 23, .72);
+  box-shadow: 0 30px 60px -20px rgba(17, 17, 23, .6);
+}
+
+/* Mini chat window inside the feature visual */
+.feature-card__chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.feature-card__dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.feature-card__dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(249, 232, 238, .35);
+}
+
+.feature-card__message {
+  max-width: 78%;
+  padding: 10px 14px;
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.35;
+  color: var(--color-blush);
+  background: rgba(249, 232, 238, .1);
+  border-radius: 14px;
+}
+
+.feature-card__message--user {
+  align-self: flex-end;
+  color: var(--color-night);
+  background: var(--color-pink);
+}
+
+.feature-card__eyebrow {
+  color: var(--color-butter);
+}
+
+.feature-card__title {
+  margin: 14px 0 16px;
+  font-size: clamp(44px, 5.4vw, 86px);
+  color: var(--color-butter);
+}
+
+.feature-card__text {
+  margin-bottom: 26px;
+  color: var(--color-white);
+}
+
+.feature-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.feature-card .btn--ghost {
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, .5);
+}
+
+/* ---- More quests ------------------------------------------------------------ */
+.quest-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: clamp(30px, 4vw, 50px);
+}
+
+.quest-list__link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 22px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  background: var(--color-night-soft);
+  transition: transform .4s var(--ease-out), border-color .3s;
+}
+
+.quest-list__link:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-pink);
+}
+
+.quest-list__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  color: var(--color-peach);
+}
+
+.quest-list__title {
+  font-size: 30px;
+  color: var(--color-butter);
+}
+
+.quest-list__text {
+  font-size: 15px;
+}
+
+/* ---- Phone ---------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .quest-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .quest-card__link {
+    aspect-ratio: 16 / 11;
+  }
+
+  .feature-card {
+    grid-template-columns: 1fr;
+  }
+}

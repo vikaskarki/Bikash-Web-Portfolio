@@ -1,0 +1,76 @@
+/* ==========================================================================
+   City — "Lalitpur, Nepal." over a sunset sky with layered hills and
+   pagoda-temple silhouettes that move at different speeds on scroll.
+   (The reference site's "Vice City, USA." section.)
+   Markup: index.html → <section class="city" id="about">
+   Behaviour: components/city/city.js (layer parallax via data-depth)
+   ========================================================================== */
+
+.city {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-night);
+}
+
+/* ---- Sky and skyline ----------------------------------------------------- */
+.city__sky {
+  position: relative;
+  height: clamp(420px, 70vw, 860px);
+  background: var(--gradient-sky);
+  overflow: hidden;
+}
+
+.city__sun {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: clamp(160px, 22vw, 340px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFF3B8 0%, #FFB37A 60%, #F17C8F 100%);
+  box-shadow: 0 0 120px 40px rgba(255, 179, 122, .35);
+  transform: translateX(-50%);
+}
+
+/* Horizontal "retro" stripes cut through the lower half of the sun */
+.city__sun::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: repeating-linear-gradient(180deg, transparent 0 10px, #E06C8B 10px 16px);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.city__layer {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  max-width: none; /* overrides the global svg max-width: 100% */
+  height: auto;
+  bottom: 0;
+  will-change: transform;
+}
+
+/* ---- Text --------------------------------------------------------------- */
+.city__text {
+  position: relative;
+  max-width: 980px;
+  margin-top: -1px;
+  padding: clamp(40px, 6vw, 90px) var(--space-page) clamp(80px, 10vw, 140px);
+}
+
+.city__heading {
+  font-family: var(--font-body);
+  font-size: clamp(44px, 7vw, 110px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--color-pink);
+}
+
+.city__story {
+  margin-top: 26px;
+  font-size: clamp(18px, 1.7vw, 25px);
+  line-height: 1.5;
+  color: var(--color-blush);
+}

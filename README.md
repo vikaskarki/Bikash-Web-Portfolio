@@ -1,12 +1,27 @@
 # Bikash Karki — Portfolio
 
-A 3D personal portfolio site with a Ralph Lauren–inspired burgundy and grey palette.
+A story-driven, scroll-animated portfolio told like a game in chapters. It uses a Vice City–style pastel palette on deep navy.
 
 **Live:** https://vikaskarki.github.io/Claude-Code-Web-Portfolio/
 
-Plain HTML, CSS and JavaScript (ES modules), with **no build step**. GitHub Pages serves the files exactly as they are in the repo.
+Plain HTML, CSS and JavaScript (ES modules), with **no build step**, so GitHub Pages serves the files exactly as they are. Animation comes from [GSAP](https://gsap.com/) + ScrollTrigger and [Lenis](https://lenis.darkroom.engineering/) smooth scrolling, loaded from CDNs in `index.html`.
 
 ---
+
+## The page, top to bottom
+
+| # | Section | What happens |
+|---|---|---|
+| 1 | **Preloader** | "LOADING BIKASH…": the BK monogram fills up as the photos load |
+| 2 | **Hero** | A full-screen photo with the gradient name. On scroll it pins and shrinks into a giant **BK** window |
+| 3 | **Tagline** | "BUILT IN LALITPUR / SHIPPED / WORLDWIDE", with a gradient that slides through the letters |
+| 4 | **Scene** | A full-screen photo that zooms out and darkens as a caption fades in |
+| 5 | **Chapter 01 · The Engineer** | Big name, pink quote and story, plus a 3-photo collage with parallax |
+| 6 | **Scene + Chapter 02 · The Marketer** | The same layout, mirrored |
+| 7 | **Side Quests** | Project "trailer" cards, a flagship feature card and more projects |
+| 8 | **City** | "Lalitpur, Nepal." over a sunset skyline with parallax layers |
+| 9 | **Dossier** | Experience, Education and Toolkit banners |
+| 10 | **Contact** | A postcard, "YOUR MOVE.", an email button and social tiles |
 
 ## Folder structure
 
@@ -14,59 +29,58 @@ Plain HTML, CSS and JavaScript (ES modules), with **no build step**. GitHub Page
 portfolio/
 ├── index.html                    ← all page content, one commented block per section
 ├── assets/
-│   └── icons/favicon.svg
-├── styles/
-│   └── base/                     ← site-wide styles, loaded first
-│       ├── variables.css         ← colours, fonts, sizing unit (edit the palette here)
-│       ├── reset.css             ← browser reset, page background, reduced-motion
-│       ├── typography.css        ← .text-display, .text-wide
-│       ├── buttons.css           ← .btn, .btn--outline
-│       └── utilities.css         ← .dot, .glass, .visually-hidden
-├── components/                   ← one folder per section of the page
-│   ├── header/        header.css                    ← top bar: status text + Contact button
-│   ├── navbar/        navbar.css, navbar.js         ← tab bar: Home · Works · About · Contact
-│   ├── hero/          hero.css                      ← first screen: title, intro, badge, name plate
-│   │                  hero-stats.css                ← "10+ Core skills" and "8+ Projects" cards
-│   │                  hero-featured.css             ← "Featured: AI Order Mgmt" card
-│   │                  hero.js                       ← load-in animation
-│   │                  hero-scene.js                 ← Three.js 3D gyroscope
-│   ├── scroll-strip/  scroll-strip.css              ← "EST 2020 · SCROLL DOWN · BASED IN NEPAL"
-│   ├── statement/     statement.css, statement.js   ← paragraph that fills in on scroll
-│   ├── highlights/    highlights.css, highlights.js ← "Bridging Code, Data…" panel + 3 cards
-│   ├── section-heading/ section-heading.css         ← big "WORKS" / "ABOUT" titles (shared)
-│   ├── projects/      projects.css, projects.js     ← project cards + 3D tilt
-│   ├── about/         about.css                     ← experience, education, toolkit
-│   ├── contact/       contact.css                   ← "Let's build something." + email button
-│   ├── social-links/  social-links.css              ← LinkedIn · GitHub · Facebook · Instagram tiles
+│   ├── icons/favicon.svg
+│   └── photos/                   ← web-sized photos (originals are not in the repo)
+├── styles/base/                  ← site-wide styles, loaded first
+│   ├── variables.css             ← colours, gradients, fonts, fluid sizes (edit the palette here)
+│   ├── reset.css                 ← browser reset, page background, Lenis helpers
+│   ├── typography.css            ← .text-display, .text-sunset, .text-eyebrow
+│   ├── buttons.css               ← .btn, .btn--peach, .btn--ghost
+│   └── utilities.css             ← .visually-hidden, [data-reveal]
+├── components/                   ← one folder per section: its CSS and JS side by side
+│   ├── preloader/     preloader.css, preloader.js
+│   ├── site-header/   site-header.css
+│   ├── menu/          menu.css, menu.js
+│   ├── hero/          hero.css, hero.js           ← photo, wordmark, BK mask reveal
+│   ├── tagline/       tagline.css, tagline.js
+│   ├── scene/         scene.css, scene.js         ← full-screen photo interludes
+│   ├── chapter/       chapter.css, chapter.js     ← Engineer / Marketer + parallax collage
+│   ├── side-quests/   side-quests.css             ← projects
+│   ├── city/          city.css, city.js           ← Lalitpur skyline
+│   ├── dossier/       dossier.css                 ← experience, education, toolkit
+│   ├── contact/       contact.css                 ← postcard + "Your move."
+│   ├── social-links/  social-links.css
 │   └── footer/        footer.css
 └── scripts/
-    ├── main.js                   ← entry point: starts every component
+    ├── main.js                   ← entry point: starts everything in the right order
+    ├── smooth-scroll.js          ← Lenis + ScrollTrigger wiring, scroll lock
+    ├── reveal.js                 ← fade-up for any [data-reveal] element
     └── utils/
         ├── dom.js                ← $ and $$ selector helpers
-        ├── motion.js             ← reduced-motion flag, ?rec=1 recorder mode, easing
-        └── counter.js            ← count-up number animation
+        └── motion.js             ← gsap, ScrollTrigger, reduced-motion flag, isPhone()
 ```
 
 ## Where do I change…?
 
 | I want to change… | Edit |
 |---|---|
-| Any text, link or project | `index.html`: each section has a comment banner naming its files |
-| Colours or fonts | `styles/base/variables.css` |
-| The navbar links | `index.html` → `<nav class="navbar">` (the indicator adjusts by itself) |
-| The 3D object (colours, shapes, speed) | `components/hero/hero-scene.js` → the `COLORS` object at the top |
-| Add a project | Copy an `<article class="project-card">` (large) or `<a class="project-mini">` (small) in `index.html` |
-| The statement paragraph | `index.html` → `.statement__text`; wrap a word in `<strong>` for the wide font |
+| Any text, link or project | `index.html`: every section has a comment banner naming its files |
+| Colours, gradients or fonts | `styles/base/variables.css` |
+| A photo | Replace the file in `assets/photos/` (same name), or change the `src` in `index.html` |
+| The BK monogram | `index.html` → `<path id="bk-monogram">` (used by the logo, preloader and hero mask) |
+| How fast the BK reveal plays | `components/hero/hero.js` → `end: '+=180%'` (bigger = slower) |
+| Parallax speed of a collage photo | `data-speed` on a `.chapter__frame` (bigger = faster) |
+| Add a project | Copy a `<li class="quest-card">` or `<li class="quest-list__item">` in `index.html` |
+| Menu links | `index.html` → `<nav class="menu">` |
 | Social media links | `index.html` → `<ul class="social-links">`: copy an `<li>` to add a network |
-| A number that counts up | Any element with `data-count="10" data-count-suffix="+"` |
 
 ## Conventions
 
-- **Class names use BEM**: `block__element--modifier`, for example `project-card__title` or `navbar__link--active`. Each block's styles live in `components/<block>/`.
-- **JavaScript hooks are data attributes**, not classes: `data-intro` (fades in on load), `data-count` (counts up), `data-tilt` (3D tilt on hover).
-- **Sizes use the artboard unit**: `calc(var(--u) * 340)` means "340px on a 1440px-wide design". On phones the artboard is 390px wide. See `variables.css`.
-- **Each CSS file holds its own phone styles** in a `@media (max-width: 760px)` block at the bottom.
-- **The 3D scene loads separately** (`scripts/main.js`), so if the Three.js CDN is down the rest of the site still works.
+- **Class names use BEM**: `block__element--modifier`, for example `chapter__frame--tall` or `quest-card__play`. Each block's styles live in `components/<block>/`.
+- **JavaScript hooks are data attributes**, not classes: `data-reveal` (fade up), `data-speed` (parallax), `data-depth` (skyline layers).
+- **Sizes are fluid** using `clamp()` tokens from `variables.css`, so there is one layout from phone to desktop. Each CSS file keeps its phone tweaks in a `@media (max-width: 760px)` block at the bottom.
+- **Reduced motion is respected**: with the OS setting on, pins, parallax and fades are skipped.
+- **The site still works if a CDN fails**: if GSAP doesn't load, the preloader is removed and the content shows without animation.
 
 ## Run locally
 
@@ -78,7 +92,6 @@ python -m http.server 5173
 
 Then open http://localhost:5173.
 
-## Extras
+---
 
-- `?rec=1` (for example `…/index.html?rec=1`) plays the scroll animations on a timer, for screen recordings.
-- The site respects the "reduce motion" setting in the visitor's OS.
+The design is inspired by a fan-made GTA VI landing page. No Rockstar logos, artwork or fonts are used: the typefaces are Anton and Nunito (Google Fonts), and all photos are of Bikash.

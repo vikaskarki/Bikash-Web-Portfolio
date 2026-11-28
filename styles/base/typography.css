@@ -2,20 +2,29 @@
    Typography helpers
    ========================================================================== */
 
-/* Big condensed headlines: "BIKASH KARKI", "WORKS", "LET'S BUILD" */
+/* Tall condensed caps: names, headlines */
 .text-display {
   font-family: var(--font-display);
-  font-stretch: 104%;
-  font-weight: 640;
-  letter-spacing: -.06em;
+  font-weight: 400;
+  line-height: .92;
+  letter-spacing: .005em;
   text-transform: uppercase;
 }
 
-/* Extra-wide small caps: the scroll strip under the hero */
-.text-wide {
-  font-family: var(--font-display);
-  font-stretch: 125%;
-  font-weight: 600;
-  letter-spacing: .02em;
+/* Sunset gradient fill for big words */
+.text-sunset {
+  background: var(--gradient-sunset);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+/* Small spaced-out label above headings: "CHAPTER 01" */
+.text-eyebrow {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .32em;
   text-transform: uppercase;
+  color: var(--color-peach);
 }

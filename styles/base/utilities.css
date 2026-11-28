@@ -2,25 +2,6 @@
    Small reusable helpers
    ========================================================================== */
 
-/* Burgundy bullet dot used before labels, e.g. "● (ABOUT)" */
-.dot {
-  display: inline-block;
-  width: .55em;
-  height: .55em;
-  border-radius: 50%;
-  background: var(--color-burgundy);
-  vertical-align: .08em;
-  margin-right: .45em;
-}
-
-/* Frosted-glass surface for pills and round buttons on light backgrounds */
-.glass {
-  background: rgba(242, 239, 234, .42);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid rgba(255, 255, 255, .55);
-}
-
 /* Hidden visually, still read by screen readers */
 .visually-hidden {
   position: absolute;
@@ -29,4 +10,23 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Standard page gutter */
+.page-gutter {
+  padding-left: var(--space-page);
+  padding-right: var(--space-page);
+}
+
+/* Elements that fade up as they scroll into view (scripts/reveal.js) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Shown immediately when motion is reduced or the animation libraries failed */
+.no-motion [data-reveal] { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; }
 }

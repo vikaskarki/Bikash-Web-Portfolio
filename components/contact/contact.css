@@ -1,76 +1,100 @@
 /* ==========================================================================
-   Contact section — "LET'S BUILD SOMETHING." with email / LinkedIn /
-   GitHub buttons. The email address lives in the "Say hello" mailto link.
+   Contact — the final chapter: a tilted postcard photo next to
+   "YOUR MOVE." and a "Start a Conversation" button, followed by the
+   social-links tiles (components/social-links).
    Markup: index.html → <section class="contact" id="contact">
    ========================================================================== */
 
 .contact {
   position: relative;
-  padding: calc(var(--u) * 140) calc(var(--u) * 69) calc(var(--u) * 120);
+  padding: clamp(100px, 12vw, 180px) var(--space-page) clamp(70px, 8vw, 110px);
   overflow: hidden;
-  color: var(--color-charcoal);
-  background: var(--color-paper);
+  background:
+    radial-gradient(60% 50% at 80% 20%, rgba(215, 88, 127, .22), transparent 70%),
+    radial-gradient(60% 60% at 0% 100%, rgba(106, 61, 143, .35), transparent 70%);
 }
 
-.contact__label {
-  margin-bottom: calc(var(--u) * 30);
-  font-size: calc(var(--u) * 13);
+.contact__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: center;
 }
 
+/* ---- Postcard ----------------------------------------------------------- */
+.postcard {
+  position: relative;
+  padding: 14px 14px 64px;
+  background: var(--color-blush);
+  border-radius: 6px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7);
+  transform: rotate(-4deg);
+  transition: transform .6s var(--ease-out);
+}
+
+.postcard:hover {
+  transform: rotate(-1deg) scale(1.02);
+}
+
+.postcard__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border-radius: 3px;
+}
+
+.postcard__caption {
+  position: absolute;
+  left: 22px;
+  bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  text-transform: uppercase;
+  color: var(--color-pink-hot);
+}
+
+/* Little stamp in the corner */
+.postcard__stamp {
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: .1em;
+  text-align: center;
+  color: var(--color-dusk);
+  border: 2px dashed var(--color-dusk);
+  border-radius: 50%;
+  transform: rotate(12deg);
+}
+
+/* ---- Text ------------------------------------------------------------- */
 .contact__heading {
-  font-size: calc(var(--u) * 150);
-  line-height: .84;
-}
-
-.contact__heading-accent {
-  color: var(--color-wine);
-}
-
-.contact__row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: calc(var(--u) * 24);
-  margin-top: calc(var(--u) * 56);
+  margin: 18px 0 22px;
+  font-size: var(--size-mega);
 }
 
 .contact__text {
-  max-width: calc(var(--u) * 480);
-  font-size: calc(var(--u) * 18);
-  line-height: 1.5;
-  color: var(--color-text-body);
-}
-
-.contact__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--u) * 12);
-}
-
-.contact__actions .btn {
-  height: calc(var(--u) * 56);
-  padding: 0 calc(var(--u) * 28);
-  font-size: calc(var(--u) * 15);
+  max-width: 38ch;
+  margin-bottom: 30px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  color: var(--color-blush);
 }
 
 /* ---- Phone ---------------------------------------------------------------- */
 @media (max-width: 760px) {
-  .contact {
-    padding: calc(var(--u) * 90) calc(var(--u) * 18) calc(var(--u) * 70);
+  .contact__layout {
+    grid-template-columns: 1fr;
   }
 
-  .contact__heading {
-    font-size: calc(var(--u) * 54);
-  }
-
-  .contact__text {
-    font-size: calc(var(--u) * 16);
-  }
-
-  .contact__actions .btn {
-    height: calc(var(--u) * 50);
-    padding: 0 calc(var(--u) * 20);
-    font-size: calc(var(--u) * 14);
+  .postcard {
+    max-width: 320px;
+    margin: 0 auto;
   }
 }

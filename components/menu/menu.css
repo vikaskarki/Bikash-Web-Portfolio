@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Full-screen menu — opened by the two-bar button in the header.
+   Big condensed links slide in one after another; socials sit at the bottom.
+   Markup: index.html → <nav class="menu" id="menu">
+   Behaviour: components/menu/menu.js
+   ========================================================================== */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 48px;
+  padding: 120px var(--space-page) 48px;
+  background:
+    radial-gradient(80% 60% at 85% 10%, rgba(215, 88, 127, .35), transparent 60%),
+    radial-gradient(70% 60% at 10% 100%, rgba(106, 61, 143, .45), transparent 60%),
+    var(--color-night);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .45s var(--ease-out), visibility 0s linear .45s;
+}
+
+.menu.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .45s var(--ease-out);
+}
+
+.menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+  font-size: clamp(36px, min(8vw, 8.5vh), 120px); /* fits short screens too */
+  color: var(--color-butter);
+  transition: color .3s, transform .4s var(--ease-out);
+}
+
+.menu__link:hover {
+  color: var(--color-pink);
+  transform: translateX(14px);
+}
+
+.menu__number {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  color: var(--color-peach);
+}
+
+/* Links start lowered; menu.js animates them up when the menu opens */
+.menu__item {
+  overflow: hidden;
+}
+
+.menu__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.menu__footer a:hover {
+  color: var(--color-pink);
+}
