@@ -1,7 +1,7 @@
 /**
  * City parallax
  * Layers marked data-depth="0.3" (etc.) rise at different speeds as the sky
- * scrolls past — far hills slowly, the nearest temples fastest.
+ * scrolls past - far hills slowly, the nearest temples fastest.
  * The sun sinks a little at the same time.
  */
 import { $, $$ } from '../../scripts/utils/dom.js';

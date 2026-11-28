@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Social links — LinkedIn · GitHub · Facebook · Instagram tiles under the
+   Social links - LinkedIn · GitHub · Facebook · Instagram tiles under the
    contact postcard. Each tile: brand icon, ↗, network name and handle.
    To add a network, copy one <li class="social-links__item"> in index.html
    and change the href, the <svg> icon and the text.
@@ -17,7 +17,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 150px;
+  gap: 22px; /* keeps the icon row and the name apart on narrow tiles */
+  min-height: 160px;
   padding: 22px;
   color: var(--color-blush);
   background: var(--color-night-soft);
@@ -37,12 +38,19 @@
 .social-links__top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .social-links__icon {
+  flex: none;
   width: 30px;
   height: 30px;
+}
+
+/* Name + handle block, pinned to the bottom of the tile */
+.social-links__label {
+  display: block;
+  min-width: 0;
 }
 
 .social-links__arrow {
@@ -57,8 +65,8 @@
 .social-links__name {
   display: block;
   font-family: var(--font-display);
-  font-size: 30px;
-  line-height: 1;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.1;
   text-transform: uppercase;
 }
 
@@ -68,7 +76,16 @@
   font-size: 13px;
   font-weight: 700;
   opacity: .7;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Tablet: 2 × 2 grid so the tiles never get too narrow ---------------- */
+@media (max-width: 1000px) {
+  .social-links {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 /* ---- Phone: 2 × 2 grid ---------------------------------------------------- */

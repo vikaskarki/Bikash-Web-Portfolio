@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Design tokens — "Vice City" pastel palette on deep night navy.
+   Design tokens - "Vice City" pastel palette on deep night navy.
    Every colour, font and spacing value used by the site lives here.
    ========================================================================== */
 
@@ -17,7 +17,7 @@
   --color-blush:      #F9E8EE;  /* light text */
   --color-white:      #FFFFFF;
 
-  /* The signature sunset — used on big headlines and feature cards */
+  /* The signature sunset - used on big headlines and feature cards */
   --gradient-sunset: linear-gradient(180deg, #FFF9CB 0%, #F7C49A 35%, #F593B2 68%, #B26BC4 100%);
   --gradient-card:   linear-gradient(160deg, #6A3D8F 0%, #C0557F 55%, #F59A7C 100%);
   --gradient-sky:    linear-gradient(180deg, #2A2346 0%, #6B3F7A 35%, #E06C8B 62%, #F7A879 80%, #FFD9A0 100%);

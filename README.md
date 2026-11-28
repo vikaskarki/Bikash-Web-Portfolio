@@ -1,4 +1,4 @@
-# Bikash Karki — Portfolio
+# Bikash Karki - Portfolio
 
 A story-driven, scroll-animated portfolio told like a game in chapters. It uses a Vice City–style pastel palette on deep navy.
 

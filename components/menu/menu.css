@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Full-screen menu — opened by the two-bar button in the header.
+   Full-screen menu - opened by the two-bar button in the header.
    Big condensed links slide in one after another; socials sit at the bottom.
    Markup: index.html → <nav class="menu" id="menu">
    Behaviour: components/menu/menu.js

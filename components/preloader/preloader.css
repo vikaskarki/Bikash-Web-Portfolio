@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Preloader — "LOADING BIKASH…" with the BK monogram filling up and a
+   Preloader - "LOADING BIKASH…" with the BK monogram filling up and a
    percentage counter. Covers the page until fonts and photos are ready.
    Markup: index.html → <div class="preloader">
    Behaviour: components/preloader/preloader.js

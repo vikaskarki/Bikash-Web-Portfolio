@@ -1,5 +1,5 @@
 /**
- * Entry point — starts every interactive component on the page.
+ * Entry point - starts every interactive component on the page.
  * Each component lives in its own folder under /components.
  *
  * Order matters:

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Scene — full-screen photo interlude between chapters (stands in for the
+   Scene - full-screen photo interlude between chapters (stands in for the
    reference site's scroll-scrubbed videos). The photo sticks to the screen,
    slowly zooms out and darkens while a caption fades in.
    Markup: index.html → <section class="scene">
