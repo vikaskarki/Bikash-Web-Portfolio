@@ -2,7 +2,7 @@
 
 A story-driven, scroll-animated portfolio told like a game in chapters. Its "Golden Hour Cognac" palette pairs espresso and cognac from the photos with a bright cream-to-raspberry gradient.
 
-**Live:** https://vikaskarki.github.io/Claude-Code-Web-Portfolio/
+**Live:** https://vikaskarki.github.io/Bikash-Web-Portfolio/
 
 Plain HTML, CSS and JavaScript (ES modules), with **no build step**, so GitHub Pages serves the files exactly as they are. Animation comes from [GSAP](https://gsap.com/) + ScrollTrigger and [Lenis](https://lenis.darkroom.engineering/) smooth scrolling, loaded from CDNs in `index.html`.
 
