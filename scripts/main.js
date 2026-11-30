@@ -16,6 +16,7 @@ import { initTagline } from '../components/tagline/tagline.js';
 import { initScenes } from '../components/scene/scene.js';
 import { initChapters } from '../components/chapter/chapter.js';
 import { initCity } from '../components/city/city.js';
+import { initScrollCue } from '../components/scroll-cue/scroll-cue.js';
 
 // If the animation libraries failed to load (offline, CDN blocked), show the
 // page plainly instead of leaving it stuck behind the preloader.
@@ -26,6 +27,9 @@ if (!window.gsap || !window.ScrollTrigger) {
 } else {
   start();
 }
+
+// Works with or without the animation libraries
+initScrollCue();
 
 function start() {
   // Always open at the top so the preloader → hero intro plays in order

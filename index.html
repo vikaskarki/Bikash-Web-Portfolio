@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="components/contact/contact.css">
   <link rel="stylesheet" href="components/social-links/social-links.css">
   <link rel="stylesheet" href="components/footer/footer.css">
+  <link rel="stylesheet" href="components/scroll-cue/scroll-cue.css">
 
   <!-- ===== Animation libraries (CDN): GSAP + ScrollTrigger + Lenis smooth scroll ===== -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -636,6 +637,18 @@
     <span>Built in Lalitpur · © 2026 Bikash Karki</span>
     <a class="site-footer__link" href="#home">Back to top ↑</a>
   </footer>
+
+  <!-- =====================================================================
+       SCROLL CUE - bouncing arrow that says "there's more below"
+       Styles: components/scroll-cue/scroll-cue.css
+       Script: components/scroll-cue/scroll-cue.js
+       ===================================================================== -->
+  <button class="scroll-cue" type="button" aria-label="Scroll to the next section">
+    <span class="scroll-cue__button">
+      <svg class="scroll-cue__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </span>
+    <span class="scroll-cue__label">More below</span>
+  </button>
 
 </body>
 </html>
