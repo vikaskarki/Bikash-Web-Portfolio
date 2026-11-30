@@ -639,15 +639,17 @@
   </footer>
 
   <!-- =====================================================================
-       SCROLL CUE - bouncing arrow that says "there's more below"
+       SCROLL CUE - thin glowing arrow that appears while the visitor is
+       touching / scrolling / moving the mouse, and fades when they stop
        Styles: components/scroll-cue/scroll-cue.css
        Script: components/scroll-cue/scroll-cue.js
        ===================================================================== -->
   <button class="scroll-cue" type="button" aria-label="Scroll to the next section">
-    <span class="scroll-cue__button">
-      <svg class="scroll-cue__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-    </span>
-    <span class="scroll-cue__label">More below</span>
+    <svg class="scroll-cue__arrow" viewBox="0 0 40 52" aria-hidden="true">
+      <path class="scroll-cue__chevron" d="M8 10l12 12 12-12"/>
+      <path class="scroll-cue__chevron" d="M8 24l12 12 12-12"/>
+      <path class="scroll-cue__chevron" d="M8 38l12 12 12-12"/>
+    </svg>
   </button>
 
 </body>

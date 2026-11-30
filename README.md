@@ -53,7 +53,7 @@ portfolio/
 │   ├── contact/       contact.css                 ← postcard + "Your move."
 │   ├── social-links/  social-links.css
 │   ├── footer/        footer.css
-│   └── scroll-cue/    scroll-cue.css, scroll-cue.js ← bouncing "more below" arrow (nudges when visitors pause)
+│   └── scroll-cue/    scroll-cue.css, scroll-cue.js ← thin glowing arrow, shown only while the visitor scrolls/touches/moves the mouse
 └── scripts/
     ├── main.js                   ← entry point: starts everything in the right order
     ├── smooth-scroll.js          ← Lenis + ScrollTrigger wiring, scroll lock

@@ -1,36 +1,55 @@
 /**
  * Scroll cue
- * - Visible after the visitor leaves the hero, hidden near the end of the page.
- * - "Nudges" (stronger bounce + label) once scrolling has paused for a moment.
- * - Click/tap glides to the next section below the fold.
+ * Shows the thin glowing arrow only while the visitor is interacting:
+ *   - mouse wheel / touchpad scroll   (wheel)
+ *   - moving the mouse                (pointermove, mouse only)
+ *   - touching or swiping on phones   (touchstart / touchmove)
+ *   - keyboard scrolling              (arrow keys, Page Down, Space)
+ * It fades out HIDE_AFTER_MS after the last interaction, never shows near
+ * the end of the page, and a click/tap glides to the next section.
  */
 import { $, $$ } from '../../scripts/utils/dom.js';
 import { getLenis } from '../../scripts/smooth-scroll.js';
 
-const SHOW_AFTER_PX = 0.6;      // × viewport height scrolled before showing
-const HIDE_BEFORE_END_PX = 1.2; // × viewport height from the bottom where it hides
-const NUDGE_AFTER_MS = 1400;    // pause length that triggers the nudge
+const HIDE_AFTER_MS = 1500;       // fade out this long after the last input
+const HIDE_BEFORE_END = 1.2;      // × viewport height from the bottom: stay hidden
+const SCROLL_KEYS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'];
 
 export function initScrollCue() {
   const cue = $('.scroll-cue');
   if (!cue) return;
 
-  let idleTimer = null;
+  let hideTimer = null;
 
-  function update() {
-    const vh = window.innerHeight;
-    const y = window.scrollY;
-    const remaining = document.documentElement.scrollHeight - (y + vh);
-    const visible = y > vh * SHOW_AFTER_PX && remaining > vh * HIDE_BEFORE_END_PX;
+  const nearEnd = () => {
+    const remaining = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+    return remaining < window.innerHeight * HIDE_BEFORE_END;
+  };
 
-    cue.classList.toggle('is-visible', visible);
-    cue.classList.remove('is-nudging');
-
-    clearTimeout(idleTimer);
-    if (visible) {
-      idleTimer = setTimeout(() => cue.classList.add('is-nudging'), NUDGE_AFTER_MS);
+  function activate() {
+    if (document.body.classList.contains('is-loading') || nearEnd()) {
+      cue.classList.remove('is-active');
+      return;
     }
+    cue.classList.add('is-active');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => cue.classList.remove('is-active'), HIDE_AFTER_MS);
   }
+
+  window.addEventListener('wheel', activate, { passive: true });
+  window.addEventListener('touchstart', activate, { passive: true });
+  window.addEventListener('touchmove', activate, { passive: true });
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse') activate();
+  }, { passive: true });
+  window.addEventListener('keydown', (event) => {
+    if (SCROLL_KEYS.includes(event.key)) activate();
+  });
+
+  // Reaching the end while active → hide straight away
+  window.addEventListener('scroll', () => {
+    if (nearEnd()) cue.classList.remove('is-active');
+  }, { passive: true });
 
   // Glide to the first section whose top is still below the fold
   cue.addEventListener('click', () => {
@@ -41,8 +60,4 @@ export function initScrollCue() {
     if (lenis) lenis.scrollTo(target, { duration: 1.4 });
     else target.scrollIntoView({ behavior: 'smooth' });
   });
-
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
 }
