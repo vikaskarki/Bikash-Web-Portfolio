@@ -2,7 +2,7 @@
    Chapter cards - designed cards that sit in the chapter collage next to
    the portrait (instead of more photos). They reuse the collage grid slots
    (.chapter__frame--wide / --small) and drift with the same parallax.
-     .chapter-card--code   → code-editor window (The Engineer)
+     .chapter-card--hobbies → "Off the clock" hobby tiles (The Engineer)
      .chapter-card--flow   → 4-step campaign workflow (The Marketer)
      .chapter-card--stack  → tool chips ("Daily stack", "Marketing toolkit")
    Markup: index.html → inside each <section class="chapter">
@@ -26,58 +26,81 @@
   margin-bottom: 18px;
 }
 
-/* ---- Code editor ------------------------------------------------------ */
-.chapter-card--code {
-  padding: 0;
-  overflow: hidden;
+/* ---- Hobbies ("Off the clock") ---------------------------------------- */
+.chapter-card--hobbies {
   margin-top: clamp(40px, 6vw, 90px);
-  background: color-mix(in srgb, var(--color-bg) 70%, var(--color-bg-raised));
 }
 
-.chapter-card__bar {
-  display: flex;
+.hobbies {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  list-style: none;
+}
+
+.hobby {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
   align-items: center;
-  gap: 16px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--line-soft);
-  background: var(--color-bg-raised);
+  padding: 14px;
+  background: color-mix(in srgb, var(--color-bg) 55%, transparent);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  transition: border-color .3s, transform .4s var(--ease-out);
 }
 
-.chapter-card__dots {
-  display: flex;
-  gap: 7px;
+.hobby:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
 }
 
-.chapter-card__dots i {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--color-accent-strong);
+.hobby--wide {
+  grid-column: 1 / -1;
+  background: var(--gradient-card);
+  border: 0;
 }
 
-.chapter-card__dots i:nth-child(2) { background: var(--color-label); }
-.chapter-card__dots i:nth-child(3) { background: var(--color-text); opacity: .6; }
+.hobby__icon {
+  grid-row: span 2;
+  flex: none;
+  width: 38px;
+  min-width: 38px;   /* never squeezed by long text */
+  height: 38px;
+  padding: 8px;
+  fill: none;
+  stroke: var(--color-bg);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background: var(--color-accent);
+  border-radius: 10px;
+}
 
-.chapter-card__file {
-  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+.hobby:nth-child(3n + 2) .hobby__icon { background: var(--color-label); }
+.hobby:nth-child(3n) .hobby__icon     { background: var(--color-headline); }
+
+.hobby__name {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--color-headline);
+}
+
+.hobby__note {
   font-size: 13px;
+  line-height: 1.35;
   color: var(--color-text);
 }
 
-.chapter-card__code {
-  margin: 0;
-  padding: clamp(18px, 2vw, 28px);
-  overflow-x: auto;
-  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
-  font-size: clamp(12px, 1.05vw, 15px);
-  line-height: 1.75;
+.hobby--wide .hobby__note {
   color: var(--color-text-bright);
 }
 
-.code-key     { color: var(--color-accent-strong); }
-.code-fn      { color: var(--color-accent); }
-.code-str     { color: var(--color-label); }
-.code-comment { color: var(--color-text); opacity: .7; font-style: italic; }
+.hobby__note b {
+  color: var(--color-headline);
+}
 
 /* ---- Campaign workflow ----------------------------------------------- */
 .chapter-card--flow {
@@ -154,5 +177,9 @@
     grid-column: 1 / -1;
     margin-top: 0;
     aspect-ratio: auto;
+  }
+
+  .hobbies {
+    grid-template-columns: 1fr;
   }
 }

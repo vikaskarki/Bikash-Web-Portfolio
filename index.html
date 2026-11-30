@@ -205,20 +205,47 @@
       <figure class="chapter__frame chapter__frame--tall chapter__frame--outlined" data-speed="0.25">
         <img src="assets/photos/engineer-1.jpg" alt="Bikash in a leather armchair, hand on chin" loading="lazy">
       </figure>
-      <!-- Code editor card (components/chapter/chapter-cards.css) -->
-      <figure class="chapter-card chapter-card--code chapter__frame--wide" data-speed="-0.1" aria-label="Code snippet from the AI Order Management project">
-        <div class="chapter-card__bar">
-          <span class="chapter-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="chapter-card__file">orders.js</span>
-        </div>
-<pre class="chapter-card__code"><code><span class="code-key">export async function</span> <span class="code-fn">placeOrder</span>(items, table) {
-  <span class="code-key">const</span> order = <span class="code-key">await</span> db.collection(<span class="code-str">'orders'</span>)
-    .add({ items, table, status: <span class="code-str">'preparing'</span> });
-
-  <span class="code-comment">// n8n webhook pings the kitchen</span>
-  <span class="code-key">await</span> <span class="code-fn">notifyKitchen</span>(order.id);
-  <span class="code-key">return</span> order.id;
-}</code></pre>
+      <!-- Hobbies card (components/chapter/chapter-cards.css)
+           To add a hobby, copy one <li class="hobby"> and change the icon and text. -->
+      <figure class="chapter-card chapter-card--hobbies chapter__frame--wide" data-speed="-0.1">
+        <figcaption class="chapter-card__label text-eyebrow">Off the clock</figcaption>
+        <ul class="hobbies">
+          <li class="hobby">
+            <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+            <span class="hobby__name">Singing</span>
+            <span class="hobby__note">Always humming something</span>
+          </li>
+          <li class="hobby">
+            <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+            <span class="hobby__name">Instruments</span>
+            <span class="hobby__note">Playing whatever’s within reach</span>
+          </li>
+          <li class="hobby">
+            <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg>
+            <span class="hobby__name">Drawing</span>
+            <span class="hobby__note">Sketches, doodles, ideas on paper</span>
+          </li>
+          <li class="hobby">
+            <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/></svg>
+            <span class="hobby__name">AI &amp; automations</span>
+            <span class="hobby__note">Little bots that save hours</span>
+          </li>
+          <li class="hobby">
+            <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span class="hobby__name">Cyber security</span>
+            <span class="hobby__note">How systems break, and how to guard them</span>
+          </li>
+          <li class="hobby">
+            <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg>
+            <span class="hobby__name">Learning</span>
+            <span class="hobby__note">Always one tutorial deep</span>
+          </li>
+          <li class="hobby hobby--wide">
+            <svg class="hobby__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>
+            <span class="hobby__name">YouTube</span>
+            <span class="hobby__note"><b>Leonida Daily</b> (GTA 6 Shorts) · <b>Engineering Dude</b> (animated maths explainers)</span>
+          </li>
+        </ul>
       </figure>
 
       <!-- Daily stack card -->
