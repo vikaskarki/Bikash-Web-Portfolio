@@ -1,4 +1,4 @@
-﻿"""
+"""
 Professional photo grade for the portfolio.
 
 For each (original, output name, width):
@@ -23,11 +23,7 @@ JOBS = [
     ('IMG_7496', 'scene-sofa', 1600),
     ('IMG_7490', 'scene-shelf', 1600),
     ('IMG_7500', 'engineer-1', 900),
-    ('IMG_7466', 'engineer-2', 900),
-    ('IMG_7481', 'engineer-3', 900),
     ('IMG_7488', 'marketer-1', 900),
-    ('IMG_7489', 'marketer-2', 900),
-    ('IMG_7482', 'marketer-3', 900),
     ('IMG_7464', 'postcard', 1100),
 ]
 

@@ -46,6 +46,7 @@ portfolio/
 │   ├── tagline/       tagline.css, tagline.js
 │   ├── scene/         scene.css, scene.js         ← full-screen photo interludes
 │   ├── chapter/       chapter.css, chapter.js     ← Engineer / Marketer + parallax collage
+│   │                  chapter-cards.css           ← code, workflow and tool-chip cards in the collage
 │   ├── side-quests/   side-quests.css             ← projects
 │   ├── city/          city.css, city.js           ← Lalitpur skyline
 │   ├── dossier/       dossier.css                 ← experience, education, toolkit

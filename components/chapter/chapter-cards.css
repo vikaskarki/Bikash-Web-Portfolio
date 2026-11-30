@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Chapter cards - designed cards that sit in the chapter collage next to
+   the portrait (instead of more photos). They reuse the collage grid slots
+   (.chapter__frame--wide / --small) and drift with the same parallax.
+     .chapter-card--code   → code-editor window (The Engineer)
+     .chapter-card--flow   → 4-step campaign workflow (The Marketer)
+     .chapter-card--stack  → tool chips ("Daily stack", "Marketing toolkit")
+   Markup: index.html → inside each <section class="chapter">
+   ========================================================================== */
+
+.chapter-card {
+  position: relative;
+  align-self: start;
+  aspect-ratio: auto;          /* size to content, not to the photo slot */
+  padding: clamp(18px, 2vw, 30px);
+  color: var(--color-text-bright);
+  background: var(--color-bg-raised);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
+  will-change: transform;
+}
+
+.chapter-card__label {
+  display: block;
+  margin-bottom: 18px;
+}
+
+/* ---- Code editor ------------------------------------------------------ */
+.chapter-card--code {
+  padding: 0;
+  overflow: hidden;
+  margin-top: clamp(40px, 6vw, 90px);
+  background: color-mix(in srgb, var(--color-bg) 70%, var(--color-bg-raised));
+}
+
+.chapter-card__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--color-bg-raised);
+}
+
+.chapter-card__dots {
+  display: flex;
+  gap: 7px;
+}
+
+.chapter-card__dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-accent-strong);
+}
+
+.chapter-card__dots i:nth-child(2) { background: var(--color-label); }
+.chapter-card__dots i:nth-child(3) { background: var(--color-text); opacity: .6; }
+
+.chapter-card__file {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.chapter-card__code {
+  margin: 0;
+  padding: clamp(18px, 2vw, 28px);
+  overflow-x: auto;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: clamp(12px, 1.05vw, 15px);
+  line-height: 1.75;
+  color: var(--color-text-bright);
+}
+
+.code-key     { color: var(--color-accent-strong); }
+.code-fn      { color: var(--color-accent); }
+.code-str     { color: var(--color-label); }
+.code-comment { color: var(--color-text); opacity: .7; font-style: italic; }
+
+/* ---- Campaign workflow ----------------------------------------------- */
+.chapter-card--flow {
+  margin-top: clamp(40px, 6vw, 90px);
+  background: var(--gradient-card);
+  border: 0;
+}
+
+.chapter-card--flow .chapter-card__label {
+  color: var(--color-headline);
+}
+
+.chapter-card__steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  list-style: none;
+}
+
+.chapter-card__steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: color-mix(in srgb, var(--color-bg) 40%, transparent);
+  border-radius: 12px;
+}
+
+.chapter-card__steps b {
+  font-size: 12px;
+  letter-spacing: .2em;
+  color: var(--color-label);
+}
+
+.chapter-card__steps span {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-headline);
+}
+
+.chapter-card__steps small {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text-bright);
+  opacity: .85;
+}
+
+/* ---- Tool chips ------------------------------------------------------- */
+.chapter-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.chapter-card__chips li {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-radius: 999px;
+}
+
+.chapter-card__chips li:nth-child(3n + 2) { background: var(--color-label); }
+.chapter-card__chips li:nth-child(3n)     { background: var(--color-headline); }
+
+/* ---- Phone: cards take the full width under the portrait ------------- */
+@media (max-width: 760px) {
+  .chapter .chapter-card,
+  .chapter--mirrored .chapter-card {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    aspect-ratio: auto;
+  }
+}

@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="components/tagline/tagline.css">
   <link rel="stylesheet" href="components/scene/scene.css">
   <link rel="stylesheet" href="components/chapter/chapter.css">
+  <link rel="stylesheet" href="components/chapter/chapter-cards.css">
   <link rel="stylesheet" href="components/side-quests/side-quests.css">
   <link rel="stylesheet" href="components/city/city.css">
   <link rel="stylesheet" href="components/dossier/dossier.css">
@@ -204,11 +205,28 @@
       <figure class="chapter__frame chapter__frame--tall chapter__frame--outlined" data-speed="0.25">
         <img src="assets/photos/engineer-1.jpg" alt="Bikash in a leather armchair, hand on chin" loading="lazy">
       </figure>
-      <figure class="chapter__frame chapter__frame--wide" data-speed="-0.1">
-        <img src="assets/photos/engineer-2.jpg" alt="Bikash behind a camera on a tripod" loading="lazy">
+      <!-- Code editor card (components/chapter/chapter-cards.css) -->
+      <figure class="chapter-card chapter-card--code chapter__frame--wide" data-speed="-0.1" aria-label="Code snippet from the AI Order Management project">
+        <div class="chapter-card__bar">
+          <span class="chapter-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="chapter-card__file">orders.js</span>
+        </div>
+<pre class="chapter-card__code"><code><span class="code-key">export async function</span> <span class="code-fn">placeOrder</span>(items, table) {
+  <span class="code-key">const</span> order = <span class="code-key">await</span> db.collection(<span class="code-str">'orders'</span>)
+    .add({ items, table, status: <span class="code-str">'preparing'</span> });
+
+  <span class="code-comment">// n8n webhook pings the kitchen</span>
+  <span class="code-key">await</span> <span class="code-fn">notifyKitchen</span>(order.id);
+  <span class="code-key">return</span> order.id;
+}</code></pre>
       </figure>
-      <figure class="chapter__frame chapter__frame--small chapter__frame--outlined" data-speed="0.45">
-        <img src="assets/photos/engineer-3.jpg" alt="Bikash sitting on wooden steps in a leather jacket" loading="lazy">
+
+      <!-- Daily stack card -->
+      <figure class="chapter-card chapter-card--stack chapter__frame--small" data-speed="0.45">
+        <figcaption class="chapter-card__label text-eyebrow">Daily stack</figcaption>
+        <ul class="chapter-card__chips">
+          <li>React</li><li>Node.js</li><li>MongoDB</li><li>Firebase</li><li>Python</li><li>n8n</li><li>Git</li>
+        </ul>
       </figure>
     </section>
 
@@ -237,11 +255,23 @@
       <figure class="chapter__frame chapter__frame--tall chapter__frame--outlined" data-speed="0.25">
         <img src="assets/photos/marketer-1.jpg" alt="Bikash leaning on a shelf, reading a brochure" loading="lazy">
       </figure>
-      <figure class="chapter__frame chapter__frame--wide" data-speed="-0.1">
-        <img src="assets/photos/marketer-2.jpg" alt="Bikash checking his watch" loading="lazy">
+      <!-- Campaign workflow card (components/chapter/chapter-cards.css) -->
+      <figure class="chapter-card chapter-card--flow chapter__frame--wide" data-speed="-0.1">
+        <figcaption class="chapter-card__label text-eyebrow">How a campaign runs</figcaption>
+        <ol class="chapter-card__steps">
+          <li><b>01</b><span>Audience</span><small>Who needs this, and where they scroll</small></li>
+          <li><b>02</b><span>Creative</span><small>Visuals and copy that stop the thumb</small></li>
+          <li><b>03</b><span>Test</span><small>Split audiences, budgets and hooks</small></li>
+          <li><b>04</b><span>Report</span><small>Read the numbers, plan the next move</small></li>
+        </ol>
       </figure>
-      <figure class="chapter__frame chapter__frame--small chapter__frame--outlined" data-speed="0.45">
-        <img src="assets/photos/marketer-3.jpg" alt="Bikash seated, looking at the camera" loading="lazy">
+
+      <!-- Marketing toolkit card -->
+      <figure class="chapter-card chapter-card--stack chapter__frame--small" data-speed="0.45">
+        <figcaption class="chapter-card__label text-eyebrow">Marketing toolkit</figcaption>
+        <ul class="chapter-card__chips">
+          <li>Meta Ads</li><li>Google Ads</li><li>Lead gen</li><li>Analytics</li><li>Copywriting</li><li>Content strategy</li>
+        </ul>
       </figure>
     </section>
 
