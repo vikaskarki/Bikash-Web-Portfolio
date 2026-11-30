@@ -24,6 +24,8 @@
 /* ---- Postcard ----------------------------------------------------------- */
 .postcard {
   position: relative;
+  container-type: inline-size;  /* lets the caption size itself to the card */
+  width: 100%;                  /* needed: a size container can't take its width from its content */
   padding: 14px 14px 64px;
   background: var(--color-text-bright);
   border-radius: 6px;
@@ -47,9 +49,13 @@
 .postcard__caption {
   position: absolute;
   left: 22px;
-  bottom: 14px;
+  right: 92px;                       /* keep clear of the stamp */
+  bottom: 20px;
+  overflow: hidden;
+  white-space: nowrap;
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: clamp(15px, 6cqi, 30px); /* scales with the postcard's width */
+  line-height: 1;
   text-transform: uppercase;
   color: var(--color-accent-strong);
 }

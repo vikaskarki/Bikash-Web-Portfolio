@@ -116,6 +116,7 @@
 @media (max-width: 760px) {
   .hero__photo        { object-position: 50% 22%; }
   .hero__content      { bottom: 90px; }
+  .hero__roles        { font-size: 11px; letter-spacing: .2em; }  /* keeps the role line on one row */
   .hero__name         { font-size: 23vw; }
   .hero__scroll-hint  { display: none; }
 }

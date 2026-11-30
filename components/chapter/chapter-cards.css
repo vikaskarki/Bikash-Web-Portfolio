@@ -170,6 +170,13 @@
 .chapter-card__chips li:nth-child(3n + 2) { background: var(--color-label); }
 .chapter-card__chips li:nth-child(3n)     { background: var(--color-headline); }
 
+/* ---- Tablet: the card column is narrow, so hobby tiles go single file -- */
+@media (max-width: 1100px) {
+  .hobbies {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---- Phone: cards take the full width under the portrait ------------- */
 @media (max-width: 760px) {
   .chapter .chapter-card,
