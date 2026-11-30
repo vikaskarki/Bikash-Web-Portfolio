@@ -52,7 +52,8 @@ portfolio/
 │   ├── dossier/       dossier.css                 ← experience, education, toolkit
 │   ├── contact/       contact.css                 ← postcard + "Your move."
 │   ├── social-links/  social-links.css
-│   └── footer/        footer.css
+│   ├── footer/        footer.css
+│   └── scroll-cue/    scroll-cue.css, scroll-cue.js ← bouncing "more below" arrow (nudges when visitors pause)
 └── scripts/
     ├── main.js                   ← entry point: starts everything in the right order
     ├── smooth-scroll.js          ← Lenis + ScrollTrigger wiring, scroll lock
