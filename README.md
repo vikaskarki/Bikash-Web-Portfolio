@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript (ES modules), with **no build step**, so GitHub P
 |---|---|---|
 | 1 | **Preloader** | "LOADING BIKASH…": the BK monogram fills up as the photos load |
 | 2 | **Hero** | A full-screen photo with the gradient name. On scroll it pins and shrinks into a giant **BK** window |
-| 3 | **Tagline** | "BUILT IN LALITPUR / SHIPPED / WORLDWIDE", with a gradient that slides through the letters |
+| 3 | **Tagline** | "TURNING / IDEAS INTO / IMPACT", with a gradient that slides through the letters |
 | 4 | **Scene** | A full-screen photo that zooms out and darkens as a caption fades in |
 | 5 | **Chapter 01 · The Engineer** | Big name, pink quote and story, plus a 3-photo collage with parallax |
 | 6 | **Scene + Chapter 02 · The Marketer** | The same layout, mirrored |
